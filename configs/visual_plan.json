@@ -1,0 +1,4 @@
+[
+  {"tool": "visual_plan", "arguments": {"episode": 45, "start": 19}},
+  {"tool": "visual_plan", "arguments": {"episode": 46, "start": 31}}
+]

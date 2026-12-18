@@ -1,5 +1,7 @@
 # BlitzModel
 
+[从目标画面到八步动作](PLANNING.zh-CN.md)包含离线规划、重规划、拒答和可撤回的反馈训练。
+
 [2026 年全项目对标](FRONTIER.zh-CN.md) · [实拍机器人视频的训练、重放与性能](VIDEO.zh-CN.md)
 
 新增 [多步规划、五模态训练和并发实测](LAB.zh-CN.md) 与 [论文和实现对照](RESEARCH.zh-CN.md)。本机可直接运行工具，复现实验请按教程依次生成权重。

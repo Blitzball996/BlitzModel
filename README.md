@@ -1,5 +1,7 @@
 # BlitzModel
 
+[Visual planning and feedback](PLANNING.zh-CN.md) covers shared visual representations, action retrieval, held-out replay and reversible policy updates.
+
 [2026 public reference models](FRONTIER.zh-CN.md) · [Real robot RGB training and replay](VIDEO.zh-CN.md)
 
 [多步预测、五模态实验与并发实测](LAB.zh-CN.md) · [论文与实现边界](RESEARCH.zh-CN.md)

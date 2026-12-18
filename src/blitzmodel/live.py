@@ -9,6 +9,7 @@ import asyncio
 import httpx
 import json
 from pathlib import Path
+import ssl
 import subprocess
 import threading
 
@@ -55,7 +56,10 @@ def local_chat(prompt, model, turn, port=11434):
     if not prompt.strip() or not model.strip() or not 1 <= port <= 65535:
         raise ValueError("local model, prompt and valid port required")
     async def receive(write):
-        async with httpx.AsyncClient(timeout=30, trust_env=False) as client:
+        # Only HTTP loopback is allowed. Avoid loading a CA bundle on every turn.
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        async with httpx.AsyncClient(timeout=30, trust_env=False, verify=context,
+                                     follow_redirects=False) as client:
             body = dict(model=model, stream=True, max_tokens=512,
                         messages=[dict(role="user", content=prompt)])
             url = f"http://127.0.0.1:{port}/v1/chat/completions"

@@ -29,14 +29,15 @@ def _vector(value, n):
 class Workbench:
     """Only local model operations are callable. Language model text cannot authorize side effects."""
 
-    def __init__(self, folder, device):
+    def __init__(self, folder, device, camera=Path("data/cups/rgb5.pt")):
         self.root = Path(folder)
+        self.camera = camera
         self.device = device
         self.timeline = Timeline()
         self.lock = threading.Lock()
         self.models = {}
         self.pool = {name: ThreadPoolExecutor(max_workers=1, thread_name_prefix=name)
-                     for name in ("recognize", "predict", "plan")}
+                     for name in ("recognize", "predict", "plan", "visual_plan")}
 
     def close(self):
         for pool in self.pool.values():
@@ -92,6 +93,20 @@ class Workbench:
                        append_images=frames[1:], duration=140, loop=0)
         return dict(image=prefix + ".png", video=prefix + ".gif", size=32, predicted_frames=len(frames))
 
+    @torch.inference_mode()
+    def visual_plan(self, episode, start):
+        from .planner import VisualPlanner, decision, load_world, recorded_goal
+        from .video import dataset
+        if "visual_plan" not in self.models:
+            model, meta = load_world(self.root / "world996" / "best.pt", self.device)
+            data = dataset(self.camera, self.device)
+            planner = VisualPlanner(model, meta, data)
+            planner.calibrate(data)
+            self.models["visual_plan"] = (planner, data)
+        planner, data = self.models["visual_plan"]
+        inputs = recorded_goal(data, planner.model, episode, start)
+        return decision(planner.rank(*inputs), planner.limit)
+
     def plan(self, material, height, surface):
         if (type(material) is not int or material not in range(4)
                 or type(surface) is not int or surface not in range(3)
@@ -105,6 +120,7 @@ class Workbench:
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--folder", type=Path, default=Path("runs"))
+    p.add_argument("--camera", type=Path, default=Path("data/cups/rgb5.pt"))
     p.add_argument("--device", default="auto")
     p.add_argument("--explain-model", help="optional local server model name")
     p.add_argument("--port", type=int, default=11434)
@@ -113,7 +129,7 @@ def main():
     calls = json.loads(args.request.read_text(encoding="utf-8-sig"))
     if not isinstance(calls, list) or not 1 <= len(calls) <= 32:
         p.error("provide 1 to 32 calls")
-    tools = Workbench(args.folder, device_for(args.device))
+    tools = Workbench(args.folder, device_for(args.device), args.camera)
     try:
         futures = [tools.submit(c["tool"], c["arguments"]) for c in calls]
         result = [f.result() for f in futures]
@@ -121,7 +137,7 @@ def main():
         tools.close()
     print(json.dumps(result, indent=2))
     if args.explain_model:
-        prompt = "Explain these simulated and pen-model outputs. Do not claim real-world effects.\n"
+        prompt = "Explain these offline model outputs. Respect abstentions. No real-world effects.\n"
         for token in local_chat(prompt + json.dumps(result), args.explain_model, Turn(), args.port):
             print(token, end="", flush=True)
 

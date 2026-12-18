@@ -1,0 +1,609 @@
+{
+  "protocol": "ALOHA 10 Hz, 3 observations, 8 actions, 40/5/5 episodes",
+  "training": {
+    "world996": {
+      "format": "action-world-v1",
+      "config": {
+        "history": 3,
+        "horizon": 8
+      },
+      "fps": 10,
+      "revision": "d793c969cf716001dcca18a0842c3d7e9de9e41b",
+      "seed": 996,
+      "step": 700,
+      "jepa_weight": 0.25,
+      "ranking_weight": 0.4,
+      "margin": 0.2,
+      "steps": 800,
+      "batch_size": 24,
+      "bf16": true,
+      "train_seconds": 18.92802219999976,
+      "device": "cuda:0",
+      "params": 778480,
+      "test": {
+        "n": 90,
+        "hold_mae": 0.2699965238571167,
+        "velocity_mae": 0.29909178614616394,
+        "policy_mae": 0.16288699209690094,
+        "blank_mae": 0.30238866806030273,
+        "removed_past_mae": 0.2864983081817627,
+        "hold_accuracy": 0.2,
+        "velocity_accuracy": 0.3333333333333333,
+        "history_accuracy": 0.4777777777777778,
+        "inverse_accuracy": 0.6444444444444445,
+        "combined_accuracy": 0.6555555555555556,
+        "swapped_goal_accuracy": 0.32222222222222224,
+        "accepted": 63,
+        "accepted_accuracy": 0.7777778506278992,
+        "per_episode": [
+          0.5,
+          0.7777777910232544,
+          0.7222222089767456,
+          0.6111111044883728,
+          0.6666666865348816
+        ],
+        "forward_accuracy": 0.4777777777777778
+      },
+      "peak_mib": 447.65966796875,
+      "validation": {
+        "step": 700,
+        "loss": 0.11236193776130676,
+        "n": 90,
+        "hold_mae": 0.2797320485115051,
+        "velocity_mae": 0.3112991452217102,
+        "policy_mae": 0.14270120859146118,
+        "blank_mae": 0.3028835356235504,
+        "removed_past_mae": 0.28081849217414856,
+        "hold_accuracy": 0.2,
+        "velocity_accuracy": 0.3333333333333333,
+        "history_accuracy": 0.5888888888888889,
+        "inverse_accuracy": 0.8222222222222222,
+        "combined_accuracy": 0.8222222222222222,
+        "swapped_goal_accuracy": 0.43333333333333335,
+        "accepted": 66,
+        "accepted_accuracy": 0.9090909361839294,
+        "per_episode": [
+          0.944444477558136,
+          0.7777777910232544,
+          0.7777777910232544,
+          0.6666666865348816,
+          0.944444477558136
+        ],
+        "forward_accuracy": 0.5555555555555556
+      }
+    },
+    "world-996-0": {
+      "format": "action-world-v1",
+      "config": {
+        "history": 3,
+        "horizon": 8
+      },
+      "fps": 10,
+      "revision": "d793c969cf716001dcca18a0842c3d7e9de9e41b",
+      "seed": 996,
+      "step": 700,
+      "jepa_weight": 0,
+      "ranking_weight": 0,
+      "margin": 0.2,
+      "steps": 800,
+      "batch_size": 24,
+      "bf16": true,
+      "train_seconds": 19.927499800000078,
+      "device": "cuda:0",
+      "params": 778480,
+      "test": {
+        "n": 90,
+        "hold_mae": 0.2699965238571167,
+        "velocity_mae": 0.29909178614616394,
+        "policy_mae": 0.1612880378961563,
+        "blank_mae": 0.3868541121482849,
+        "removed_past_mae": 0.2639378607273102,
+        "hold_accuracy": 0.2,
+        "velocity_accuracy": 0.3333333333333333,
+        "history_accuracy": 0.4666666666666667,
+        "inverse_accuracy": 0.6666666666666666,
+        "combined_accuracy": 0.6666666666666666,
+        "swapped_goal_accuracy": 0.37777777777777777,
+        "accepted": 65,
+        "accepted_accuracy": 0.7384615540504456,
+        "per_episode": [
+          0.5555555820465088,
+          0.944444477558136,
+          0.6111111044883728,
+          0.6111111044883728,
+          0.6111111044883728
+        ]
+      },
+      "peak_mib": 447.65966796875,
+      "validation": {
+        "step": 700,
+        "loss": 0.03429832682013512,
+        "n": 90,
+        "hold_mae": 0.2797320485115051,
+        "velocity_mae": 0.3112991452217102,
+        "policy_mae": 0.14249242842197418,
+        "blank_mae": 0.36945873498916626,
+        "removed_past_mae": 0.26150134205818176,
+        "hold_accuracy": 0.2,
+        "velocity_accuracy": 0.3333333333333333,
+        "history_accuracy": 0.5666666666666667,
+        "inverse_accuracy": 0.8444444444444444,
+        "combined_accuracy": 0.8444444444444444,
+        "swapped_goal_accuracy": 0.43333333333333335,
+        "accepted": 65,
+        "accepted_accuracy": 0.9384615421295166,
+        "per_episode": [
+          0.8888888955116272,
+          0.8888888955116272,
+          0.7777777910232544,
+          0.8333333134651184,
+          0.8333333134651184
+        ]
+      }
+    },
+    "world-997-0.25": {
+      "format": "action-world-v1",
+      "config": {
+        "history": 3,
+        "horizon": 8
+      },
+      "fps": 10,
+      "revision": "d793c969cf716001dcca18a0842c3d7e9de9e41b",
+      "seed": 997,
+      "step": 800,
+      "jepa_weight": 0.25,
+      "ranking_weight": 0.4,
+      "margin": 0.2,
+      "steps": 800,
+      "batch_size": 24,
+      "bf16": true,
+      "train_seconds": 22.0073382999999,
+      "device": "cuda:0",
+      "params": 778480,
+      "test": {
+        "n": 90,
+        "hold_mae": 0.2699965238571167,
+        "velocity_mae": 0.29909178614616394,
+        "policy_mae": 0.15990859270095825,
+        "blank_mae": 0.33345258235931396,
+        "removed_past_mae": 0.29846230149269104,
+        "hold_accuracy": 0.2,
+        "velocity_accuracy": 0.3333333333333333,
+        "history_accuracy": 0.5333333333333333,
+        "inverse_accuracy": 0.6666666666666666,
+        "combined_accuracy": 0.7,
+        "swapped_goal_accuracy": 0.35555555555555557,
+        "accepted": 62,
+        "accepted_accuracy": 0.7419354915618896,
+        "per_episode": [
+          0.6111111044883728,
+          0.8333333134651184,
+          0.7777777910232544,
+          0.6111111044883728,
+          0.6666666865348816
+        ],
+        "forward_accuracy": 0.4888888888888889
+      },
+      "peak_mib": 447.65966796875,
+      "validation": {
+        "step": 800,
+        "loss": 0.11901896446943283,
+        "n": 90,
+        "hold_mae": 0.2797320485115051,
+        "velocity_mae": 0.3112991452217102,
+        "policy_mae": 0.14373302459716797,
+        "blank_mae": 0.32951703667640686,
+        "removed_past_mae": 0.2928856909275055,
+        "hold_accuracy": 0.2,
+        "velocity_accuracy": 0.3333333333333333,
+        "history_accuracy": 0.5888888888888889,
+        "inverse_accuracy": 0.7777777777777778,
+        "combined_accuracy": 0.8,
+        "swapped_goal_accuracy": 0.43333333333333335,
+        "accepted": 66,
+        "accepted_accuracy": 0.9090909361839294,
+        "per_episode": [
+          0.8888888955116272,
+          0.8333333134651184,
+          0.7222222089767456,
+          0.6666666865348816,
+          0.8888888955116272
+        ],
+        "forward_accuracy": 0.6
+      }
+    },
+    "world-997-0": {
+      "format": "action-world-v1",
+      "config": {
+        "history": 3,
+        "horizon": 8
+      },
+      "fps": 10,
+      "revision": "d793c969cf716001dcca18a0842c3d7e9de9e41b",
+      "seed": 997,
+      "step": 800,
+      "jepa_weight": 0,
+      "ranking_weight": 0,
+      "margin": 0.2,
+      "steps": 800,
+      "batch_size": 24,
+      "bf16": true,
+      "train_seconds": 21.736279299999296,
+      "device": "cuda:0",
+      "params": 778480,
+      "test": {
+        "n": 90,
+        "hold_mae": 0.2699965238571167,
+        "velocity_mae": 0.29909178614616394,
+        "policy_mae": 0.1595030128955841,
+        "blank_mae": 0.39408811926841736,
+        "removed_past_mae": 0.3068137466907501,
+        "hold_accuracy": 0.2,
+        "velocity_accuracy": 0.3333333333333333,
+        "history_accuracy": 0.5666666666666667,
+        "inverse_accuracy": 0.6444444444444445,
+        "combined_accuracy": 0.6444444444444445,
+        "swapped_goal_accuracy": 0.4,
+        "accepted": 69,
+        "accepted_accuracy": 0.695652186870575,
+        "per_episode": [
+          0.4444444477558136,
+          0.8888888955116272,
+          0.6111111044883728,
+          0.6666666865348816,
+          0.6111111044883728
+        ]
+      },
+      "peak_mib": 447.65966796875,
+      "validation": {
+        "step": 800,
+        "loss": 0.049246758222579956,
+        "n": 90,
+        "hold_mae": 0.2797320485115051,
+        "velocity_mae": 0.3112991452217102,
+        "policy_mae": 0.14406327903270721,
+        "blank_mae": 0.37074536085128784,
+        "removed_past_mae": 0.3030100166797638,
+        "hold_accuracy": 0.2,
+        "velocity_accuracy": 0.3333333333333333,
+        "history_accuracy": 0.6,
+        "inverse_accuracy": 0.7555555555555555,
+        "combined_accuracy": 0.7555555555555555,
+        "swapped_goal_accuracy": 0.4444444444444444,
+        "accepted": 61,
+        "accepted_accuracy": 0.8852458596229553,
+        "per_episode": [
+          0.944444477558136,
+          0.7777777910232544,
+          0.6666666865348816,
+          0.7222222089767456,
+          0.6666666865348816
+        ]
+      }
+    }
+  },
+  "planning": {
+    "996": {
+      "rolling": {
+        "windows": 45,
+        "updates": 360,
+        "open_plan": 0.15946628153324127,
+        "open_policy": 0.17097674310207367,
+        "replan": 0.05153331533074379,
+        "reobserve_policy": 0.055920228362083435,
+        "hold_previous": 0.06379753351211548,
+        "accepted": 186
+      },
+      "windows": 90,
+      "accepted": 48,
+      "policy_mae": 0.16231611371040344,
+      "limit": 0.11607125401496887,
+      "original_accepted": 63,
+      "original_mae": 0.15693041682243347,
+      "declined_mae": 0.17659126222133636,
+      "accepted_policy_mae": 0.1358906775712967,
+      "hold_mae": 0.2702515721321106,
+      "nearest_mae": 0.19469772279262543,
+      "selected_mae": 0.15307894349098206,
+      "oracle_mae": 0.13052129745483398,
+      "accepted_mae": 0.1325056552886963,
+      "selected_preview_mse": 0.005601029843091965,
+      "policy_preview_mse": 0.005717902444303036,
+      "hold_preview_mse": 0.00900033488869667,
+      "planner_median_ms": 8.59889999992447,
+      "planner_p95_ms": 11.191100000360166,
+      "history": 3,
+      "horizon": 8,
+      "training_candidates": 2760,
+      "candidates_per_case": 8
+    },
+    "997": {
+      "rolling": {
+        "windows": 45,
+        "updates": 360,
+        "open_plan": 0.15588296949863434,
+        "open_policy": 0.16812439262866974,
+        "replan": 0.050550226122140884,
+        "reobserve_policy": 0.053982291370630264,
+        "hold_previous": 0.06379753351211548,
+        "accepted": 183
+      },
+      "windows": 90,
+      "accepted": 55,
+      "policy_mae": 0.15993022918701172,
+      "limit": 0.11592799425125122,
+      "original_accepted": 69,
+      "original_mae": 0.158115416765213,
+      "declined_mae": 0.16897141933441162,
+      "accepted_policy_mae": 0.141819566488266,
+      "hold_mae": 0.2702515721321106,
+      "nearest_mae": 0.19469772279262543,
+      "selected_mae": 0.14959514141082764,
+      "oracle_mae": 0.12981832027435303,
+      "accepted_mae": 0.13726478815078735,
+      "selected_preview_mse": 0.0055048828944563866,
+      "policy_preview_mse": 0.00558389350771904,
+      "hold_preview_mse": 0.00900033488869667,
+      "planner_median_ms": 9.547799998472328,
+      "planner_p95_ms": 12.531700000181445,
+      "history": 3,
+      "horizon": 8,
+      "training_candidates": 2760,
+      "candidates_per_case": 8
+    }
+  },
+  "feedback": {
+    "996": {
+      "averages": {
+        "base": {
+          "fitted": 0.13523269146680833,
+          "future": 0.199749219417572,
+          "retention": 0.14339439570903778
+        },
+        "feedback": {
+          "fitted": 0.06611693724989891,
+          "future": 0.2022467404603958,
+          "retention": 0.15444945991039277
+        },
+        "rehearsal": {
+          "fitted": 0.11377367079257965,
+          "future": 0.19944890439510346,
+          "retention": 0.14482539892196655
+        }
+      },
+      "episodes": [
+        {
+          "episode": 45,
+          "mode": "base",
+          "fitted": 0.14382322132587433,
+          "future": 0.24093618988990784,
+          "retention": 0.14339439570903778
+        },
+        {
+          "episode": 45,
+          "mode": "feedback",
+          "fitted": 0.07415281236171722,
+          "future": 0.24322400987148285,
+          "retention": 0.15750035643577576
+        },
+        {
+          "episode": 45,
+          "mode": "rehearsal",
+          "fitted": 0.12763135135173798,
+          "future": 0.24079331755638123,
+          "retention": 0.14528237283229828
+        },
+        {
+          "episode": 46,
+          "mode": "base",
+          "fitted": 0.10876277834177017,
+          "future": 0.1989748328924179,
+          "retention": 0.14339439570903778
+        },
+        {
+          "episode": 46,
+          "mode": "feedback",
+          "fitted": 0.05439257249236107,
+          "future": 0.20017819106578827,
+          "retention": 0.14840810000896454
+        },
+        {
+          "episode": 46,
+          "mode": "rehearsal",
+          "fitted": 0.09209126979112625,
+          "future": 0.19883011281490326,
+          "retention": 0.14426910877227783
+        },
+        {
+          "episode": 47,
+          "mode": "base",
+          "fitted": 0.1634501814842224,
+          "future": 0.19364459812641144,
+          "retention": 0.14339439570903778
+        },
+        {
+          "episode": 47,
+          "mode": "feedback",
+          "fitted": 0.07019538432359695,
+          "future": 0.20046566426753998,
+          "retention": 0.16801145672798157
+        },
+        {
+          "episode": 47,
+          "mode": "rehearsal",
+          "fitted": 0.13526664674282074,
+          "future": 0.1935863047838211,
+          "retention": 0.14599667489528656
+        },
+        {
+          "episode": 48,
+          "mode": "base",
+          "fitted": 0.12156115472316742,
+          "future": 0.19070866703987122,
+          "retention": 0.14339439570903778
+        },
+        {
+          "episode": 48,
+          "mode": "feedback",
+          "fitted": 0.06369141489267349,
+          "future": 0.19130939245224,
+          "retention": 0.14787504076957703
+        },
+        {
+          "episode": 48,
+          "mode": "rehearsal",
+          "fitted": 0.10693836212158203,
+          "future": 0.19008979201316833,
+          "retention": 0.14322419464588165
+        },
+        {
+          "episode": 49,
+          "mode": "base",
+          "fitted": 0.13856612145900726,
+          "future": 0.1744818091392517,
+          "retention": 0.14339439570903778
+        },
+        {
+          "episode": 49,
+          "mode": "feedback",
+          "fitted": 0.06815250217914581,
+          "future": 0.17605644464492798,
+          "retention": 0.15045234560966492
+        },
+        {
+          "episode": 49,
+          "mode": "rehearsal",
+          "fitted": 0.10694072395563126,
+          "future": 0.17394499480724335,
+          "retention": 0.14535464346408844
+        }
+      ]
+    },
+    "997": {
+      "averages": {
+        "base": {
+          "fitted": 0.13229066729545594,
+          "future": 0.190425506234169,
+          "retention": 0.14468853175640106
+        },
+        "feedback": {
+          "fitted": 0.0690411776304245,
+          "future": 0.1951647162437439,
+          "retention": 0.15516877174377441
+        },
+        "rehearsal": {
+          "fitted": 0.11206983327865601,
+          "future": 0.19030088782310486,
+          "retention": 0.1462435930967331
+        }
+      },
+      "episodes": [
+        {
+          "episode": 45,
+          "mode": "base",
+          "fitted": 0.1287754327058792,
+          "future": 0.21386747062206268,
+          "retention": 0.14468853175640106
+        },
+        {
+          "episode": 45,
+          "mode": "feedback",
+          "fitted": 0.06933137029409409,
+          "future": 0.22226077318191528,
+          "retention": 0.15712779760360718
+        },
+        {
+          "episode": 45,
+          "mode": "rehearsal",
+          "fitted": 0.11416426301002502,
+          "future": 0.21461255848407745,
+          "retention": 0.1467844396829605
+        },
+        {
+          "episode": 46,
+          "mode": "base",
+          "fitted": 0.11163400858640671,
+          "future": 0.2035932093858719,
+          "retention": 0.14468853175640106
+        },
+        {
+          "episode": 46,
+          "mode": "feedback",
+          "fitted": 0.058281026780605316,
+          "future": 0.20437310636043549,
+          "retention": 0.14913450181484222
+        },
+        {
+          "episode": 46,
+          "mode": "rehearsal",
+          "fitted": 0.09373066574335098,
+          "future": 0.20266181230545044,
+          "retention": 0.1452658325433731
+        },
+        {
+          "episode": 47,
+          "mode": "base",
+          "fitted": 0.16431361436843872,
+          "future": 0.19983407855033875,
+          "retention": 0.14468853175640106
+        },
+        {
+          "episode": 47,
+          "mode": "feedback",
+          "fitted": 0.08043596148490906,
+          "future": 0.2131037563085556,
+          "retention": 0.16730450093746185
+        },
+        {
+          "episode": 47,
+          "mode": "rehearsal",
+          "fitted": 0.1404886692762375,
+          "future": 0.20029567182064056,
+          "retention": 0.1474178284406662
+        },
+        {
+          "episode": 48,
+          "mode": "base",
+          "fitted": 0.1186557486653328,
+          "future": 0.16636574268341064,
+          "retention": 0.14468853175640106
+        },
+        {
+          "episode": 48,
+          "mode": "feedback",
+          "fitted": 0.06610116362571716,
+          "future": 0.16947734355926514,
+          "retention": 0.1490435004234314
+        },
+        {
+          "episode": 48,
+          "mode": "rehearsal",
+          "fitted": 0.10489103198051453,
+          "future": 0.16601140797138214,
+          "retention": 0.14455796778202057
+        },
+        {
+          "episode": 49,
+          "mode": "base",
+          "fitted": 0.13807453215122223,
+          "future": 0.16846702992916107,
+          "retention": 0.14468853175640106
+        },
+        {
+          "episode": 49,
+          "mode": "feedback",
+          "fitted": 0.07105636596679688,
+          "future": 0.16660860180854797,
+          "retention": 0.15323355793952942
+        },
+        {
+          "episode": 49,
+          "mode": "rehearsal",
+          "fitted": 0.10707453638315201,
+          "future": 0.1679229885339737,
+          "retention": 0.14719189703464508
+        }
+      ]
+    }
+  }
+}
