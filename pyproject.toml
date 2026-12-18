@@ -8,6 +8,7 @@ version = "0.2.0"
 description = "Blitz multimodal predictive model and trainer"
 requires-python = ">=3.11"
 dependencies = [
+  "httpx>=0.27",
   "torch>=2.6",
   "pillow>=10.3",
   "numpy>=1.26",
@@ -15,8 +16,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+live = ["pywin32>=306; sys_platform == 'win32'", "nvidia-ml-py>=12"]
 pendigits = ["unlzw3==0.2.3"]
 test = ["pytest>=8"]
+
+[tool.setuptools.package-data]
+blitzmodel = ["speech.ps1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

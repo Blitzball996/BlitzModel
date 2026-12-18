@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 runtime/build/
+/build/
 *.egg-info/
 checkpoints/
 wandb/

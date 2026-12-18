@@ -1,5 +1,9 @@
 # BlitzModel
 
+[多步预测、五模态实验与并发实测](LAB.zh-CN.md) · [论文与实现边界](RESEARCH.zh-CN.md)
+
+The new local experiments cover simulated interventions, memory corrections, multimodal digit recognition, pen frame prediction and cancellable Windows speech. The trained checkpoints are task-specific. See the linked report for controls and limits.
+
 [中文首页](README.zh-CN.md) · [训练教程](TRAINING.md) · [代码原理](CODE_GUIDE.zh-CN.md) · [实验记录](EXPERIMENTS.md)
 
 BlitzModel is a trainable research system for predicting observations and action outcomes alongside language. It accepts local UTF-8 documents, images, numeric events and aligned transitions. Only current observations enter its causal policy. A moving-average teacher encodes future observations during training.

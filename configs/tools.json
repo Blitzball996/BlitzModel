@@ -1,0 +1,5 @@
+[
+  {"tool":"recognize","arguments":{"object_id":"stroke-1","timestamp":0.1,"view":"video","coordinates":[-0.6,0.6,0,1,0.5,0.9,0.7,0.4,0.2,0,-0.5,-0.6,-0.8,-1,0.9,-1]}},
+  {"tool":"predict","arguments":{"event":[0.1,0.2,0.2,0.15,0.25,0.1,0.2,0.1],"action":1}},
+  {"tool":"plan","arguments":{"material":3,"height":4,"surface":2}}
+]
