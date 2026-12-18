@@ -1,144 +1,189 @@
+"""Causal hybrid sequence model. Each cache entry belongs to one layer."""
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
 
-try:
-    import torch
-    from torch import Tensor, nn
-    import torch.nn.functional as F
-except ImportError as exc:  # pragma: no cover - import error is reported by the CLI
-    raise RuntimeError("Blitz training needs PyTorch. Install with `pip install -e .`") from exc
+import torch
+from torch import Tensor, nn
+import torch.nn.functional as F
+from torch.utils.checkpoint import checkpoint
 
 from .config import BlitzConfig
+
+State = Tensor | tuple[Tensor, Tensor]
 
 
 @dataclass
 class BlitzOutput:
     logits: Tensor
-    recurrent_state: Optional[tuple[Optional[Tensor], ...]]
+    recurrent_state: tuple[State, ...]
     router_load: Tensor
+    hidden_states: Tensor
+    router_loss: Tensor
+
+
+class GroupedAttention(nn.Module):
+    def __init__(self, c: BlitzConfig):
+        super().__init__()
+        self.heads = c.n_heads
+        self.kv = c.n_kv_heads or self.heads
+        self.width = c.d_model // c.n_heads
+        self.qkv = nn.Linear(c.d_model, (self.heads + 2 * self.kv) * self.width, bias=False)
+        self.proj = nn.Linear(c.d_model, c.d_model, bias=False)
+        self.dropout = c.dropout
+        freqs = 10000.0 ** (-torch.arange(0, self.width, 2).float() / self.width)
+        angles = torch.outer(torch.arange(c.max_seq_len).float(), freqs)
+        self.register_buffer("cos", angles.cos(), persistent=False)
+        self.register_buffer("sin", angles.sin(), persistent=False)
+
+    def rotate(self, x, start):
+        c = self.cos[start:start + x.size(2)].to(x.dtype)
+        s = self.sin[start:start + x.size(2)].to(x.dtype)
+        a, b = x.chunk(2, dim=-1)
+        return torch.cat((a * c - b * s, b * c + a * s), -1)
+
+    def forward(self, x, state, valid):
+        # Right padding follows all valid positions and is invisible under causality.
+        b, t, d = x.shape
+        q, k, v = self.qkv(x).view(b, t, -1, self.width).transpose(1, 2).split(
+            (self.heads, self.kv, self.kv), dim=1)
+        start = state[0].size(2) if state is not None else 0
+        if start + t > len(self.cos):
+            raise ValueError("context exceeds max_seq_len")
+        q, k = self.rotate(q, start), self.rotate(k, start)
+        mask = None
+        if state is not None:
+            k = torch.cat((state[0], k), 2)
+            v = torch.cat((state[1], v), 2)
+            if t > 1:
+                idx = torch.arange(start + t, device=x.device)
+                mask = idx[None, :] <= idx[start:, None]
+        cache = (k, v)
+        y = F.scaled_dot_product_attention(
+            q, k, v, attn_mask=mask, is_causal=start == 0 and t > 1,
+            dropout_p=self.dropout if self.training else 0.0, enable_gqa=self.kv != self.heads)
+        return self.proj(y.transpose(1, 2).reshape(b, t, d)), cache
 
 
 class GatedRecurrentMemory(nn.Module):
-    """Input-dependent recurrent state for streaming and long histories."""
+    """Diagonal affine recurrence h[t] = a[t] h[t-1] + b[t], parallel prefix scan."""
 
-    def __init__(self, d_model: int, state_size: int) -> None:
+    def __init__(self, c):
         super().__init__()
-        self.in_proj = nn.Linear(d_model, state_size * 3)
-        self.out_proj = nn.Linear(state_size, d_model)
-        self.state_size = state_size
+        self.in_proj = nn.Linear(c.d_model, 3 * c.recurrent_state_size)
+        self.out_proj = nn.Linear(c.recurrent_state_size, c.d_model, bias=False)
 
-    def forward(self, x: Tensor, state: Optional[Tensor] = None) -> tuple[Tensor, Tensor]:
-        batch, length, _ = x.shape
-        h = x.new_zeros(batch, self.state_size) if state is None else state
-        outputs = []
-        for t in range(length):
-            update, candidate, gate = self.in_proj(x[:, t]).chunk(3, dim=-1)
-            update = torch.sigmoid(update)
-            candidate = torch.tanh(candidate)
-            gate = torch.sigmoid(gate)
-            h = (1.0 - update) * h + update * candidate
-            outputs.append(self.out_proj(gate * h).unsqueeze(1))
-        return torch.cat(outputs, dim=1), h
+    def forward(self, x, state, valid):
+        forget, candidate, gate = self.in_proj(x).chunk(3, -1)
+        a = forget.float().sigmoid()
+        b = (1 - a) * candidate.float().tanh()
+        if valid is not None:
+            a = a.masked_fill(~valid[..., None], 1)
+            b = b.masked_fill(~valid[..., None], 0)
+        # Associate pairs of affine maps without dividing by vanishing products.
+        step = 1
+        while step < x.size(1):
+            b = torch.cat((b[:, :step], b[:, step:] + a[:, step:] * b[:, :-step]), 1)
+            a = torch.cat((a[:, :step], a[:, step:] * a[:, :-step]), 1)
+            step *= 2
+        h = b if state is None else b + a * state[:, None]
+        return self.out_proj(gate.sigmoid() * h.to(gate.dtype)), h[:, -1].contiguous()
+
+
+class Expert(nn.Module):
+    def __init__(self, d, inner):
+        super().__init__()
+        self.up = nn.Linear(d, 2 * inner, bias=False)
+        self.down = nn.Linear(inner, d, bias=False)
+
+    def forward(self, x):
+        u, v = self.up(x).chunk(2, dim=-1)
+        return self.down(F.silu(u) * v)
 
 
 class SparseMoE(nn.Module):
-    def __init__(self, d_model: int, n_experts: int, top_k: int) -> None:
+    def __init__(self, c):
         super().__init__()
-        self.router = nn.Linear(d_model, n_experts, bias=False)
-        self.experts = nn.ModuleList(
-            [nn.Sequential(nn.Linear(d_model, d_model * 4), nn.GELU(), nn.Linear(d_model * 4, d_model)) for _ in range(n_experts)]
-        )
-        self.n_experts = n_experts
-        self.top_k = top_k
+        self.k = c.top_k
+        self.n = c.n_experts
+        self.router = nn.Linear(c.d_model, self.n, bias=False) if self.n > 1 else None
+        inner = c.ffn_dim or (8 * c.d_model + 191) // 192 * 64
+        self.experts = nn.ModuleList(Expert(c.d_model, inner) for _ in range(self.n))
 
-    def forward(self, x: Tensor) -> tuple[Tensor, Tensor]:
-        scores = self.router(x)
-        values, indices = scores.softmax(dim=-1).topk(self.top_k, dim=-1)
-        values = values / values.sum(dim=-1, keepdim=True).clamp_min(1e-6)
-        output = torch.zeros_like(x)
-        load = torch.zeros(self.n_experts, device=x.device, dtype=x.dtype)
-        for expert_id, expert in enumerate(self.experts):
-            selected = indices == expert_id
-            if selected.any():
-                positions = selected.nonzero(as_tuple=False)
-                expert_values = expert(x[positions[:, 0], positions[:, 1]])
-                weights = values[positions[:, 0], positions[:, 1], positions[:, 2]]
-                output.index_put_((positions[:, 0], positions[:, 1]), expert_values * weights.unsqueeze(-1), accumulate=True)
-                load[expert_id] = selected.float().mean()
-        return output, load
+    def forward(self, x, valid):
+        if self.n == 1:
+            return self.experts[0](x), x.new_ones(1), x.new_zeros(())
+        flat = x.flatten(0, 1)
+        probs = self.router(flat).float().softmax(-1)
+        weights, indices = probs.topk(self.k, dim=-1)
+        if self.k > 1:
+            weights = weights / weights.sum(-1, keepdim=True)
+        active = probs.new_ones(len(flat)) if valid is None else valid.flatten().float()
+        denom = active.sum().clamp_min(1)
+        counts = probs.new_zeros(self.n).scatter_add_(
+            0, indices.flatten(), active[:, None].expand_as(indices).flatten())
+        load = counts / (denom * self.k)
+        balance = self.n * (load * (probs * active[:, None]).sum(0) / denom).sum()
+        out = torch.zeros_like(flat)
+        for i, expert in enumerate(self.experts):
+            rows, slot = torch.where(indices == i)
+            contribution = expert(flat[rows]) * weights[rows, slot, None]
+            out.index_add_(0, rows, contribution.to(out.dtype))
+        return out.view_as(x), load, balance
 
 
 class HybridBlock(nn.Module):
-    def __init__(self, config: BlitzConfig, recurrent: bool) -> None:
+    def __init__(self, c, recurrent):
         super().__init__()
-        self.norm1 = nn.LayerNorm(config.d_model)
-        self.recurrent = recurrent
-        if recurrent:
-            self.sequence = GatedRecurrentMemory(config.d_model, config.recurrent_state_size)
-        else:
-            self.sequence = nn.MultiheadAttention(config.d_model, config.n_heads, batch_first=True)
-        self.norm2 = nn.LayerNorm(config.d_model)
-        self.moe = SparseMoE(config.d_model, config.n_experts, config.top_k)
+        self.norm1 = nn.RMSNorm(c.d_model, eps=1e-6)
+        self.sequence = GatedRecurrentMemory(c) if recurrent else GroupedAttention(c)
+        self.norm2 = nn.RMSNorm(c.d_model, eps=1e-6)
+        self.moe = SparseMoE(c)
+        self.dropout = nn.Dropout(c.dropout)
 
-    def forward(self, x: Tensor, state: Optional[Tensor], mask: Optional[Tensor]) -> tuple[Tensor, Optional[Tensor], Tensor]:
-        residual = x
-        normalized = self.norm1(x)
-        if self.recurrent:
-            sequence, state = self.sequence(normalized, state)
-        else:
-            sequence, _ = self.sequence(normalized, normalized, normalized, attn_mask=mask, need_weights=False)
-        x = residual + sequence
-        moe, load = self.moe(self.norm2(x))
-        return x + moe, state, load
+    def forward(self, x, state, valid):
+        y, cache = self.sequence(self.norm1(x), state, valid)
+        x = x + self.dropout(y)
+        y, load, loss = self.moe(self.norm2(x), valid)
+        return x + self.dropout(y), cache, load, loss
 
 
 class BlitzModel(nn.Module):
-    """Hybrid attention, recurrent memory and sparse experts baseline."""
-
-    def __init__(self, config: BlitzConfig) -> None:
+    def __init__(self, config: BlitzConfig):
         super().__init__()
         config.validate()
         self.config = config
         self.embedding = nn.Embedding(config.vocab_size, config.d_model)
         self.blocks = nn.ModuleList(
-            [HybridBlock(config, recurrent=(index % 2 == 1)) for index in range(config.n_layers)]
-        )
-        self.norm = nn.LayerNorm(config.d_model)
+            HybridBlock(config, config.recurrent_every and (i + 1) % config.recurrent_every == 0)
+            for i in range(config.n_layers))
+        self.norm = nn.RMSNorm(config.d_model, eps=1e-6)
         self.lm_head = nn.Linear(config.d_model, config.vocab_size, bias=False)
         self.lm_head.weight = self.embedding.weight
-        self._reset_parameters()
+        for m in self.modules():
+            if isinstance(m, nn.Linear):
+                nn.init.normal_(m.weight, std=0.02)
+                if m.bias is not None:
+                    nn.init.zeros_(m.bias)
 
-    def _reset_parameters(self) -> None:
-        # The default Embedding initialization is too wide for tied output
-        # weights and produces pathological initial logits. Keep the research
-        # baseline near the expected random-token loss instead.
-        nn.init.normal_(self.embedding.weight, mean=0.0, std=0.02)
-        for module in self.modules():
-            if isinstance(module, nn.Linear) and module is not self.lm_head:
-                nn.init.normal_(module.weight, mean=0.0, std=0.02)
-                if module.bias is not None:
-                    nn.init.zeros_(module.bias)
-
-    def causal_mask(self, length: int, device: torch.device) -> Tensor:
-        return torch.triu(torch.ones(length, length, device=device, dtype=torch.bool), diagonal=1)
-
-    def forward(
-        self,
-        input_ids: Tensor,
-        recurrent_state: Optional[tuple[Optional[Tensor], ...]] = None,
-    ) -> BlitzOutput:
-        _, length = input_ids.shape
-        x = self.embedding(input_ids)
-        mask = self.causal_mask(length, input_ids.device)
-        states = list(recurrent_state) if recurrent_state is not None else [None] * len(self.blocks)
-        if len(states) != len(self.blocks):
+    def forward(self, input_ids, recurrent_state=None, *, inputs_embeds=None, valid_mask=None):
+        if input_ids.ndim != 2 or not 1 <= input_ids.shape[1] <= self.config.max_seq_len:
+            raise ValueError("expected a nonempty batch of sequences within max_seq_len")
+        x = self.embedding(input_ids) if inputs_embeds is None else inputs_embeds
+        if recurrent_state is None:
+            recurrent_state = [None] * len(self.blocks)
+        if len(recurrent_state) != len(self.blocks):
             raise ValueError("recurrent_state must contain one slot per block")
-        loads = []
-        for index, block in enumerate(self.blocks):
-            x, states[index], load = block(x, states[index], mask)
+        states, loads, losses = [], [], []
+        for block, state in zip(self.blocks, recurrent_state):
+            if self.config.checkpoint_blocks and self.training:
+                result = checkpoint(block, x, state, valid_mask, use_reentrant=False)
+            else:
+                result = block(x, state, valid_mask)
+            x, cache, load, aux = result
+            states.append(cache)
             loads.append(load)
-        logits = self.lm_head(self.norm(x))
-        router_load = torch.stack(loads) if loads else logits.new_zeros((0, self.config.n_experts))
-        return BlitzOutput(logits, tuple(states), router_load)
+            losses.append(aux)
+        hidden = self.norm(x)
+        return BlitzOutput(self.lm_head(hidden), tuple(states), torch.stack(loads),
+                           hidden, torch.stack(losses).mean())

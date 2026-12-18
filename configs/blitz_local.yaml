@@ -1,0 +1,29 @@
+model:
+  vocab_size: 259
+  d_model: 128
+  n_heads: 4
+  n_kv_heads: 2
+  n_layers: 4
+  n_experts: 2
+  top_k: 1
+  ffn_dim: 256
+  max_seq_len: 512
+  recurrent_state_size: 128
+  event_dim: 8
+  image_size: 32
+  patch_size: 4
+  num_actions: 2
+training:
+  batch_size: 32
+  seq_len: 16
+  accumulate: 1
+  learning_rate: 0.0006
+  warmup: 10
+  weight_decay: 0.05
+  seed: 996
+  steps: 400
+  log_every: 50
+  eval_every: 200
+  device: auto
+  amp: true
+  val_fraction: 0.1

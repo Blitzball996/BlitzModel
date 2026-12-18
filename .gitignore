@@ -5,3 +5,8 @@ runtime/build/
 *.egg-info/
 checkpoints/
 wandb/
+data/
+runs/
+*.pt
+*.sqlite*
+.pytest_cache/

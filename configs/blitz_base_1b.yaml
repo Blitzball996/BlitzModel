@@ -1,18 +1,29 @@
 model:
-  vocab_size: 32000
-  d_model: 2048
+  vocab_size: 259
+  d_model: 1024
   n_heads: 16
-  n_layers: 24
-  n_experts: 32
+  n_kv_heads: 4
+  n_layers: 16
+  n_experts: 8
   top_k: 2
+  ffn_dim: 2304
   max_seq_len: 8192
-  dropout: 0.0
-  recurrent_state_size: 2048
+  recurrent_state_size: 1024
+  checkpoint_blocks: true
+  event_dim: 8
+  image_size: 128
+  num_actions: 16
 training:
-  batch_size: 2
+  batch_size: 1
   seq_len: 2048
+  accumulate: 16
   learning_rate: 0.0002
   weight_decay: 0.1
+  warmup: 2000
   seed: 996
   steps: 100000
   device: cuda
+  amp: true
+  log_every: 10
+  eval_every: 1000
+  val_fraction: 0.02

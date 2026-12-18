@@ -4,16 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "blitzmodel"
-version = "0.1.0"
-description = "Blitz cognitive foundation model research scaffold"
+version = "0.2.0"
+description = "Blitz multimodal predictive model and trainer"
 requires-python = ">=3.11"
 dependencies = [
-  "torch>=2.4",
+  "torch>=2.6",
+  "pillow>=10.3",
+  "numpy>=1.26",
   "pyyaml>=6.0",
 ]
 
 [project.optional-dependencies]
-train = ["datasets>=3.0", "safetensors>=0.4", "accelerate>=1.0"]
+pendigits = ["unlzw3==0.2.3"]
+test = ["pytest>=8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

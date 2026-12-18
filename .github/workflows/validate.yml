@@ -1,18 +1,24 @@
 name: validate
-on:
-  push:
-  pull_request:
+on: [push, pull_request]
+
+permissions:
+  contents: read
 
 jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e ".[test,pendigits]"
+      - run: python -m pytest -q
   runtime:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Configure runtime
-        run: cmake -S runtime -B runtime/build
-      - name: Build runtime
-        run: cmake --build runtime/build --config Release
-      - name: Run runtime smoke test
-        run: runtime/build/Release/blitz_runtime_demo.exe
-      - name: Compile Python sources
-        run: python -m compileall -q src tests
+      - run: cmake -S runtime -B runtime/build -DBUILD_TESTING=ON
+      - run: cmake --build runtime/build --config Release
+      - run: ctest --test-dir runtime/build -C Release --output-on-failure

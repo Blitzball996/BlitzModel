@@ -1,60 +1,94 @@
-# BlitzModel 训练说明
+# 在 Windows 上训练 BlitzModel
 
-## 当前状态
+## 先运行已有权重
 
-仓库当前是可运行的研究基线，不是已经训练完成的前沿基础模型。`configs/blitz_tiny.yaml` 的默认随机数据只用于验证前向、反向、混合精度、检查点和 GPU 运行链路。
-
-## 本机已经验证的环境
-
-- GPU：NVIDIA GeForce RTX 4070 SUPER，约 12 GB 显存
-- 系统内存：约 64 GB
-- CUDA：13.0 runtime
-- PyTorch：2.14.1+cu130
-- 训练方式：CUDA mixed precision、TF32、gradient clipping
-
-验证命令
+已经在本机完成笔迹实验时，打开 PowerShell，用下面的命令检查成绩。全新克隆仓库请先完成下一节。
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-$env:PYTHONPATH = "src"
-.\.venv\Scripts\python.exe -m blitzmodel.train --config configs/blitz_tiny.yaml --steps 2 --save checkpoints/smoke.pt
+Set-Location G:\CMakePJ\BlitzModel
+$py = ".\.venv\Scripts\python.exe"
+& $py -m blitzmodel.evaluate --checkpoint checkpoints/pen_v2.pt --data data/pen/train.jsonl --val-data data/pen/valid.jsonl
+& $py -m blitzmodel.infer --checkpoint checkpoints/pen_v2.pt --prompt "Pen motion" --event 0.1 0.05 0.15 0.1 0.2 0.05 0.2 0.05 --actions 0 1
 ```
 
-## 从随机数据走向真正训练所需的东西
+这份权重只学过笔迹。`action=1` 表示下一步向右，`0` 表示没有向右。`outcome_score` 估计再接下来的四次移动合起来是否向右。它不会凭这份训练学会中文聊天。
 
-### 数据
+## 在新环境开始
 
-需要有许可证、来源和版本记录的数据管线。第一版建议覆盖高质量文本、代码和测试、数学与可执行程序、工具调用轨迹、失败恢复轨迹、屏幕和图像事件，以及经过编译器、求解器或模拟器验证的合成样本。
+需要 Python 3.11 以上和 PyTorch 2.6 以上。NVIDIA 显卡请按 [PyTorch 安装页](https://pytorch.org/get-started/locally/) 在虚拟环境中选择支持本机驱动的版本。已有可用环境请保留。下面命令均在仓库根目录运行。
 
-每个样本至少记录来源、语言、领域、质量分数、重复簇、污染标签、许可证、token 数和生成方式。必须准备不参与训练的隐藏评测集。
+```powershell
+python -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -e ".[test,pendigits]"
+& $py -c "import torch; print(torch.__version__,torch.cuda.is_available())"
+& $py -m pytest -q
+```
 
-### 算力
+最后一项为 True 时可以使用 CUDA。CPU 也能跑小配置。只训练自己的数据可以省略 `pendigits` 依赖。
 
-4070 SUPER 适合 256 到数亿参数的架构实验、量化推理和小数据训练。它无法单机训练 1B 以上模型到有竞争力的基础能力，也无法训练多模态世界级基础模型。
+## 复现单卡实验
 
-一个现实的预算分层是
+第一条命令从 UCI 获取带许可的原始轨迹，核对压缩包哈希后生成本地文件。第二条训练到 200 步，第三条接着训练到总共 400 步。这里用新文件名，避免覆盖已有结果。
 
-- 研究底座：单张 12 GB GPU 或少量消费级 GPU，300M 到 1B，做数据和架构消融
-- 小型产品模型：多张 24 到 80 GB GPU，1B 到 7B，做工具、代码和推理后训练
-- 稀疏主模型：多机多卡、NVLink 或高速网络、分布式检查点和高吞吐数据存储
-- 前沿级预训练：需要大规模 GPU 集群、长期稳定训练、容错、网络和数据工程
+```powershell
+& $py -m blitzmodel.pendigits
+$task = @("--config","configs/blitz_local.yaml","--data","data/pen/train.jsonl","--val-data","data/pen/valid.jsonl")
+& $py -m blitzmodel.train @task --steps 200 --save checkpoints/repeat.pt
+& $py -m blitzmodel.train @task --steps 400 --resume checkpoints/repeat.pt --save checkpoints/repeat.pt
+& $py -m blitzmodel.train @task --steps 400 --jepa-weight 0 --save checkpoints/control.pt
+& $py -m blitzmodel.compare --data data/pen/train.jsonl --val-data data/pen/valid.jsonl --first checkpoints/repeat.pt --second checkpoints/control.pt --pen
+```
 
-具体 GPU 小时不能在没有数据规模、token 数、序列长度、有效 FLOPs 和目标 loss 的情况下诚实估算。训练记录必须包含这些字段，以及能耗和每个能力域的提升。
+`--steps` 是累计更新次数。训练脚本不会静默覆盖已经存在的目标文件。每次验证完成后写入最新检查点，包含权重、教师、优化器、精度缩放、随机状态、样本位置、配置、分词版本和数据指纹。旧的随机训练检查点无法直接加载。
 
-### 软件和系统
+## 用你自己的数据
 
-训练控制面使用 Python、PyTorch、分布式数据加载和实验追踪。模型运行时使用 C++、CUDA、ONNX Runtime 或 TensorRT。C++ 主要负责调度、状态、内存、工具和低延迟服务，矩阵计算交给成熟的 CUDA kernel。把 Python 改写成 C++ 本身不会让模型更强，也不会自动提高 GPU 吞吐。
+在 `data` 目录放入有权用于训练的 UTF-8 文件。避免放入个人信息、访问凭据和商业机密。先按来源、场景或时间留出独立验证集。不要把同一个视频的相邻帧分到两边。
 
-真正的性能优化顺序应当是
+**文字**。每行一篇独立短文，至少两个不同文档。长文自动切块，字节编号可逆，窗口边界不会把结尾接到开头。省略 `--val-data` 时按组划分。只用文字时，动作、结果和未来指标显示 null。
 
-1. 正确性和基线评测
-2. 数据读取与 GPU 利用率
-3. mixed precision、TF32、梯度累积和 checkpointing
-4. fused kernels、FlashAttention 或高效 attention 实现
-5. 分布式并行、通信和负载均衡
-6. 量化、KV cache、paged state 和 CUDA Graph
-7. 针对实际瓶颈做 C++/CUDA 扩展
+```powershell
+& $py -m blitzmodel.train --config configs/blitz_tiny.yaml --data data/text.txt --steps 1000 --save checkpoints/text.pt
+& $py -m blitzmodel.infer --checkpoint checkpoints/text.pt --prompt "太阳" --max-new-tokens 48 --temperature 0.7 --top-k 20
+```
 
-## 不应做的结论
+字节模型每个汉字常占多个位置。训练不足时输出可能包含乱码。这个入口适合验证语料训练，1000 步不能保证流畅对话。
 
-随机合成数据的 loss 下降不代表模型理解世界。一个架构原型通过单次 benchmark 也不等于超过所有前沿模型。Blitz 的每次声明都要绑定数据版本、模型版本、训练预算、推理预算、工具权限和隐藏测试集。
+**真实经历**。用 JSONL，每行一个完整对象。下例展示字段格式，需要换成你自己的观测、图片和动作，放入多条独立记录。图片路径相对 JSONL 所在目录。
+
+```json
+{"episode_id":"trial-001","text":"杯子靠近桌边","image":"frames/001.png","event":[0.2,0.1,0,0,0,0,0,0],"action":1,"future_image":"frames/002.png","future_event":[0.4,0.1,0,0,0,0,0,0],"outcome":0}
+```
+
+| 字段 | 怎么填 |
+| --- | --- |
+| text | 必填。只能写动作前已知的信息，不能写动作答案或后果 |
+| episode_id | 同一次经历使用同一个非空字符串 |
+| image、event | 可选的当前图和定长读数，默认 8 个数。建议用训练集统计量归一化 |
+| action | 实际记录的动作编号，从 0 到 num_actions 减 1 |
+| future_image、future_event | 可选的未来图或读数。提供至少一项才会产生 JEPA 监督 |
+| outcome | 可选的结果标签，0 到 1，必须同时有 action。建议 1 代表目标达成 |
+
+图像或事件记录的文字长度加一个开头标记不能超过 `seq_len`，长度按 UTF-8 字节计算。多帧视频需要先按时间切成图像对。固定预测时间间隔并明确动作表和传感器顺序。训练时不能将后续画面写到当前字段。相同记录、图片文件内容和经历编号跨集合会触发错误，近似重复仍需自行按来源分组。
+
+```powershell
+& $py -m blitzmodel.train --config configs/blitz_tiny.yaml --data data/train.jsonl --val-data data/valid.jsonl --steps 1000 --save checkpoints/world.pt
+& $py -m blitzmodel.evaluate --checkpoint checkpoints/world.pt --data data/train.jsonl --val-data data/valid.jsonl
+& $py -m blitzmodel.infer --checkpoint checkpoints/world.pt --prompt "杯子靠近桌边" --image data/frames/001.png --event 0.2 0.1 0 0 0 0 0 0 --actions 0 1
+```
+
+验证命令核对原始数据指纹。用同架构迁移到新数据时，在训练命令增加 `--init-from checkpoints/text.pt`，选择新的 `--save`。这会重新开始优化器和步数。加入旧样本回放并复测旧任务，才能判断是否遗忘。
+
+## 看懂成绩和显存
+
+- 重点看 `validation`。`action_accuracy` 越高越好，`outcome_brier` 是预测概率和实际结果的均方差，越低越好。`alternative_brier` 把记录的动作换成下一个编号，仍用原始结果打分，只用于敏感性检查。
+- `jepa` 是预测与目标特征的距离。结合 `target_variance` 和下游任务看。目标几乎没有差异时，距离很低也可能没有学到有用的东西。
+- `tokens_per_sec` 只统计当前打印步的有效目标。`peak_gib` 来自 PyTorch 显存分配器，不含整张显卡的所有开销。
+- 显存不足先减小 `batch_size`，相应增加 `accumulate`。有效样本数等于每卡批量乘累积次数再乘进程数。仍不足就缩短 `seq_len`、降低图像尺寸或启用 `checkpoint_blocks`。
+- 约 9.8 亿权重的配置仅按每参数 16 字节估算，训练参数、梯度和 Adam 两组状态约 14.6 GiB，另有教师、激活与临时分配。12 GB 显卡请先用 local 或 tiny。普通 DDP 每卡都保留完整模型。
+- 多卡 Linux 可用 `torchrun --standalone --nproc_per_node=2 -m blitzmodel.train --config configs/blitz_tiny.yaml --data data/text.txt --save checkpoints/ddp.pt`。本次只验证了单卡 CUDA。DDP、编译加速和 1B 规模需要在目标设备单独验收。
+
+## 代码入口
+
+[大白话原理](CODE_GUIDE.zh-CN.md) · [实验记录](EXPERIMENTS.md) · [C++ 构建和回执验证](runtime/README.md)
