@@ -8,6 +8,7 @@ from blitzmodel.adaptation import adjust
 from blitzmodel.planner import VisualPlanner, decision, recorded_goal, replan
 from blitzmodel.train import atomic_save
 from blitzmodel.visuomotor import ActionWorld
+from blitzmodel.counterfactual import evaluate as evaluate_counterfactual
 
 
 @pytest.fixture
@@ -94,3 +95,12 @@ def test_offline_replanning(world):
     assert report["windows"] == 15 and report["updates"] == 60
     assert report["hold_previous"] > 0
     assert 0 <= report["accepted"] <= 60
+
+
+def test_counterfactual_keeps_swapped_error_unscored(world):
+    net, data, _ = world
+    result = evaluate_counterfactual(net, data, first=45, count=5, stride=4)
+    assert result["windows"] > 0
+    assert len(result["truth_error_by_step"]) == net.horizon
+    assert result["swapped_counterfactual_error"] is None
+    assert result["action_swap_sensitivity"] >= 0
