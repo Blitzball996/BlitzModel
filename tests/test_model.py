@@ -18,3 +18,17 @@ def test_forward_shape():
     output = model(tokens)
     assert output.logits.shape == (2, 8, config.vocab_size)
     assert output.router_load.shape == (config.n_layers, config.n_experts)
+    assert output.recurrent_state is not None
+    assert len(output.recurrent_state) == config.n_layers
+
+
+def test_initial_random_loss_is_well_scaled():
+    torch = pytest.importorskip("torch")
+    from blitzmodel.config import BlitzConfig
+    from blitzmodel.model import BlitzModel
+    config = BlitzConfig(vocab_size=64, d_model=32, n_heads=4, n_layers=2, n_experts=2, top_k=1, max_seq_len=16, recurrent_state_size=32)
+    model = BlitzModel(config)
+    tokens = torch.randint(0, config.vocab_size, (2, 8))
+    targets = torch.randint(0, config.vocab_size, (2, 8))
+    loss = torch.nn.functional.cross_entropy(model(tokens).logits.reshape(-1, config.vocab_size), targets.reshape(-1))
+    assert 3.0 < loss.item() < 6.0

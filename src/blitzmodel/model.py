@@ -16,7 +16,7 @@ from .config import BlitzConfig
 @dataclass
 class BlitzOutput:
     logits: Tensor
-    recurrent_state: Optional[Tensor]
+    recurrent_state: Optional[tuple[Optional[Tensor], ...]]
     router_load: Tensor
 
 
@@ -108,19 +108,37 @@ class BlitzModel(nn.Module):
         self.norm = nn.LayerNorm(config.d_model)
         self.lm_head = nn.Linear(config.d_model, config.vocab_size, bias=False)
         self.lm_head.weight = self.embedding.weight
+        self._reset_parameters()
+
+    def _reset_parameters(self) -> None:
+        # The default Embedding initialization is too wide for tied output
+        # weights and produces pathological initial logits. Keep the research
+        # baseline near the expected random-token loss instead.
+        nn.init.normal_(self.embedding.weight, mean=0.0, std=0.02)
+        for module in self.modules():
+            if isinstance(module, nn.Linear) and module is not self.lm_head:
+                nn.init.normal_(module.weight, mean=0.0, std=0.02)
+                if module.bias is not None:
+                    nn.init.zeros_(module.bias)
 
     def causal_mask(self, length: int, device: torch.device) -> Tensor:
         return torch.triu(torch.ones(length, length, device=device, dtype=torch.bool), diagonal=1)
 
-    def forward(self, input_ids: Tensor, recurrent_state: Optional[Tensor] = None) -> BlitzOutput:
+    def forward(
+        self,
+        input_ids: Tensor,
+        recurrent_state: Optional[tuple[Optional[Tensor], ...]] = None,
+    ) -> BlitzOutput:
         _, length = input_ids.shape
         x = self.embedding(input_ids)
         mask = self.causal_mask(length, input_ids.device)
-        state = recurrent_state
+        states = list(recurrent_state) if recurrent_state is not None else [None] * len(self.blocks)
+        if len(states) != len(self.blocks):
+            raise ValueError("recurrent_state must contain one slot per block")
         loads = []
-        for block in self.blocks:
-            x, state, load = block(x, state, mask)
+        for index, block in enumerate(self.blocks):
+            x, states[index], load = block(x, states[index], mask)
             loads.append(load)
         logits = self.lm_head(self.norm(x))
         router_load = torch.stack(loads) if loads else logits.new_zeros((0, self.config.n_experts))
-        return BlitzOutput(logits, state, router_load)
+        return BlitzOutput(logits, tuple(states), router_load)
