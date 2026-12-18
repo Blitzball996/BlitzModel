@@ -32,6 +32,7 @@ python -m venv .venv
 .\\.venv\\Scripts\\Activate.ps1
 python -m pip install -e .
 python -m blitzmodel.train --config configs/blitz_tiny.yaml --steps 100
+python -m blitzmodel.train --config configs/blitz_tiny.yaml --steps 100 --save checkpoints/tiny.pt
 ```
 
 C++ 运行时可以单独构建
@@ -44,6 +45,8 @@ cmake --build runtime/build --config Release
 ## 性能路线
 
 训练控制面使用 Python，因为 PyTorch、分布式训练和数据工具更成熟。低延迟运行时使用 C++，模型计算接入 CUDA 或导出的 ONNX/TensorRT 引擎。必须先完成正确性测试和基准测试，再决定是否使用融合内核、量化、分页状态、CUDA Graph 和批调度。
+
+当前训练脚本已经支持 CUDA 混合精度、可用时的 TF32、梯度裁剪、检查点保存、token 吞吐和显存峰值统计。默认数据只是随机合成数据，用来验证训练闭环，不能代表语言预训练语料，也不能用它的 loss 宣称模型能力。
 
 ## 路线图
 

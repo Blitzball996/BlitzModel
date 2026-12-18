@@ -32,6 +32,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e .
 python -m blitzmodel.train --config configs/blitz_tiny.yaml --steps 100
+python -m blitzmodel.train --config configs/blitz_tiny.yaml --steps 100 --save checkpoints/tiny.pt
 ```
 
 The C++ runtime shell can be built independently
@@ -46,6 +47,8 @@ cmake --build runtime/build --config Release
 Python remains the training control plane because PyTorch, distributed training and data tooling are strongest there. The hot runtime path should use C++ with CUDA or an exported ONNX/TensorRT engine. The model itself must be benchmarked before claiming a faster implementation. A C++ wrapper around a slow model is not automatically faster.
 
 The roadmap is to add fused kernels, quantized inference, paged state, batch scheduling, CUDA Graphs, and model-specific export after the baseline has correctness tests and speed measurements.
+
+The current trainer uses CUDA mixed precision, TF32 where available, gradient clipping, checkpoint saving, token throughput reporting, and peak GPU memory reporting. Its default data is random synthetic data for a smoke test only. It is not a language pretraining corpus and its loss must not be used as a capability claim.
 
 ## Roadmap
 

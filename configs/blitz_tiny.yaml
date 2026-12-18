@@ -16,3 +16,5 @@ training:
   seed: 996
   steps: 100
   device: auto
+  amp: true
+  log_every: 10
