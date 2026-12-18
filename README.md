@@ -1,5 +1,7 @@
 # BlitzModel
 
+[2026 public reference models](FRONTIER.zh-CN.md) · [Real robot RGB training and replay](VIDEO.zh-CN.md)
+
 [多步预测、五模态实验与并发实测](LAB.zh-CN.md) · [论文与实现边界](RESEARCH.zh-CN.md)
 
 The new local experiments cover simulated interventions, memory corrections, multimodal digit recognition, pen frame prediction and cancellable Windows speech. The trained checkpoints are task-specific. See the linked report for controls and limits.

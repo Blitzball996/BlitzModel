@@ -16,6 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+video = ["av>=14", "pyarrow>=18"]
 live = ["pywin32>=306; sys_platform == 'win32'", "nvidia-ml-py>=12"]
 pendigits = ["unlzw3==0.2.3"]
 test = ["pytest>=8"]

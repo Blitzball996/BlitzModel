@@ -1,0 +1,55 @@
+{
+  "world": [
+    "arxiv:2612.13258",
+    "arxiv:2612.04759",
+    "github:MassLab-SII/WorldAAKit",
+    "github:facebookresearch/vjepa2",
+    "arxiv:2603.19312",
+    "arxiv:2608.13546",
+    "arxiv:2608.29910",
+    "arxiv:2609.35560",
+    "arxiv:2610.12099"
+  ],
+  "video": [
+    "arxiv:2603.04379",
+    "arxiv:2605.15141",
+    "arxiv:2606.04527",
+    "arxiv:2609.11638",
+    "github:NVIDIA/flashdreams",
+    "github:guandeh17/Self-Forcing"
+  ],
+  "audio": [
+    "github:OpenSenseNova/SenseNova-Realita",
+    "github:kyutai-labs/moshi-rag",
+    "github:AmphionTeam/AmphionLive",
+    "arxiv:2603.11647",
+    "github:QwenLM/Qwen3-Omni"
+  ],
+  "language": [
+    "hf:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "hf:Qwen/Qwen4-35B-A3B",
+    "hf:moonshotai/Kimi-K3.1-Pro",
+    "hf:zai-org/GLM-5.3",
+    "github:MoonshotAI/Kimi-Linear"
+  ],
+  "image": [
+    "hf:Qwen/Qwen-Image-2.1-Turbo",
+    "github:ByteDance-Seed/Bagel"
+  ],
+  "memory": [
+    "github:mem0ai/dolphinbench",
+    "arxiv:2501.00663",
+    "github:ContinualAI/avalanche",
+    "github:Infini-AI-Lab/hermit"
+  ],
+  "agents": [
+    "github:awslabs/uaef",
+    "github:NVlabs/alpamayo2-edge",
+    "github:seal-rg/recurrent-pretraining"
+  ],
+  "inference": [
+    "github:vllm-project/vllm",
+    "github:sgl-project/sglang",
+    "github:deepseek-ai/DeepSeek-V3"
+  ]
+}

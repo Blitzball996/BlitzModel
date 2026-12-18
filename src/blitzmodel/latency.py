@@ -15,6 +15,8 @@ from .frames import FrameModel, inputs
 from .forecast import pen
 from .live import synthesize, voice_engine
 from .train import device_for, load_checkpoint, restore
+from .stream import StreamModel
+from .video import dataset, fixed_windows
 
 
 class Power:
@@ -69,6 +71,16 @@ def benchmark(args):
     event, action, context, _ = inputs(tuple(v[:64].to(device) for v in val))
     image = context[:, -1:, :, :].expand(-1, 3, -1, -1).contiguous()
     prompt = torch.tensor([[BOS] + encode("Pen")], device=device)
+    if args.rgb:
+        saved = torch.load(args.rgb, map_location="cpu", weights_only=True)
+        camera = dataset(args.camera, device)
+        if saved["revision"] != camera["revision"] or saved["stride"] != camera["stride"]:
+            raise ValueError("RGB dataset and model differ")
+        stream_model = StreamModel(**saved["config"])
+        stream_model.load_state_dict(saved["weights"])
+        stream_model.to(device).eval()
+        start, previous, controls, _ = fixed_windows(camera, "validation")
+        coords = stream_model.coordinates(start[:1])
     torch.cuda.synchronize()
     def group(names):
         barrier = threading.Barrier(len(names), timeout=30)
@@ -77,7 +89,9 @@ def benchmark(args):
             stream = torch.cuda.Stream() if name != "speech" else None
             scope = voice_engine() if name == "speech" else nullcontext()
             with scope as voice, torch.cuda.stream(stream):
+                scene = None
                 def process(i):
+                    nonlocal scene
                     idx = slice(i % len(event), i % len(event) + 1)
                     if name == "speech":
                         audio = synthesize(voice, "收到。")
@@ -89,6 +103,13 @@ def benchmark(args):
                         frame.core(image=image[idx])[0].cpu()
                     elif name == "image":
                         next(frame.stream(event[idx], action[idx], context[idx], 1)).sigmoid().cpu()
+                    elif name == "rgb":
+                        pos = i % controls.size(1)
+                        row = (i // controls.size(1)) % len(controls)
+                        if pos == 0:
+                            scene = stream_model.start(start[row:row+1], previous[row:row+1])
+                        scene = stream_model.advance(scene, controls[row:row+1, pos], coords)
+                        scene.frame.cpu()
                     elif name == "video":
                         frame(event[idx], action[idx], context[idx]).sigmoid().cpu()
                 for i in range(4):
@@ -109,6 +130,9 @@ def benchmark(args):
     report = dict(device=torch.cuda.get_device_name(), torch=str(torch.__version__),
                   size=32, batch=1, frames_per_clip=4, warmups=4)
     names = ["text", "vision", "image", "video", "speech"]
+    if args.rgb:
+        report["rgb_config"] = {"width": 96, "height": 72, "horizon": 24}
+        names.append("rgb")
     for name in names + ["concurrent"]:
         torch.cuda.reset_peak_memory_stats()
         result = Power().measure(lambda: group(names if name == "concurrent" else [name]))
@@ -123,6 +147,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--text", default="checkpoints/pen_v2.pt")
     p.add_argument("--frames", default="runs/frames/decoder.pt")
+    p.add_argument("--rgb", type=Path, help="also measure an action-conditioned RGB checkpoint")
+    p.add_argument("--camera", type=Path, default=Path("data/cups/rgb5.pt"))
     p.add_argument("--data", default="data/pen/valid.jsonl")
     p.add_argument("--out", type=Path, default=Path("runs/latency.json"))
     p.add_argument("--repeats", type=int, default=30)

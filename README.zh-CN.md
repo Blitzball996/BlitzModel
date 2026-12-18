@@ -1,5 +1,7 @@
 # BlitzModel
 
+[2026 年全项目对标](FRONTIER.zh-CN.md) · [实拍机器人视频的训练、重放与性能](VIDEO.zh-CN.md)
+
 新增 [多步规划、五模态训练和并发实测](LAB.zh-CN.md) 与 [论文和实现对照](RESEARCH.zh-CN.md)。本机可直接运行工具，复现实验请按教程依次生成权重。
 
 [训练教程](TRAINING.md) · [大白话讲代码](CODE_GUIDE.zh-CN.md) · [实验记录](EXPERIMENTS.md) · [运行时](runtime/README.md)

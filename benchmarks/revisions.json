@@ -1,0 +1,153 @@
+{
+  "checked": "2026-12-18T12:53:51.529593+00:00",
+  "sources": {
+    "arxiv:2612.13258": {
+      "revision": "abstract-sha256:9c4904b47c224f78d9215c8824c7525a738c223d84ae0799cb1a4b11e3cb1925",
+      "status": "new"
+    },
+    "arxiv:2612.04759": {
+      "revision": "abstract-sha256:bbcc82c48af841d8ce2e4ad7933efd7885172f3ae9880aab70fab531fe90586f",
+      "status": "new"
+    },
+    "github:MassLab-SII/WorldAAKit": {
+      "revision": "52bf89996bdf8e71a9c0b82b9f3794fd87a5c34a",
+      "status": "new"
+    },
+    "github:facebookresearch/vjepa2": {
+      "revision": "204698b45b3712590f06245fbfba32d3be539812",
+      "status": "new"
+    },
+    "arxiv:2603.19312": {
+      "revision": "abstract-sha256:ac2ae5371be3b5218fca2349cb1664e6080b29e192f8b49d8858a69fe0c248d2",
+      "status": "new"
+    },
+    "arxiv:2608.13546": {
+      "revision": "abstract-sha256:50fceaa63c05ece566143294a0b0c498725eeb71c8cd790e4c65b3ab418e5343",
+      "status": "new"
+    },
+    "arxiv:2608.29910": {
+      "revision": "abstract-sha256:4d24b344682734f3132d5e6bc34e0c0f07852c3b00d14631a39e4a7787a1dba7",
+      "status": "new"
+    },
+    "arxiv:2609.35560": {
+      "revision": "abstract-sha256:18dc1c0d56824291a99abce3fd2840359a902ac4ea7df2d5d175bcf031bf4785",
+      "status": "new"
+    },
+    "arxiv:2610.12099": {
+      "revision": "abstract-sha256:162a17b88e131be50e8def353877ade1fad8f101df6d67efb1ede31b4924da9d",
+      "status": "new"
+    },
+    "arxiv:2603.04379": {
+      "revision": "abstract-sha256:df1f22ae69987085dc69b8de8e5ab7b99eb79880efa1e0b7565a5ea1abdb2351",
+      "status": "new"
+    },
+    "arxiv:2605.15141": {
+      "revision": "abstract-sha256:8f37c33cfbf563a5ac96fec0577e6ceb804ea34da011cc506e106b733356954f",
+      "status": "new"
+    },
+    "arxiv:2606.04527": {
+      "revision": "abstract-sha256:cae98cf4e3144f7ac4792334b701f46f2c5dccd2b9b6c444348b6062b15869ad",
+      "status": "new"
+    },
+    "arxiv:2609.11638": {
+      "revision": "abstract-sha256:05bd0c37df95074aba7f4e05e7735f586b7c441c73fed6850bc061f24a1cd3d0",
+      "status": "new"
+    },
+    "github:NVIDIA/flashdreams": {
+      "revision": "056824f56ef8437028be7fd4348bfbf3b3f47228",
+      "status": "new"
+    },
+    "github:guandeh17/Self-Forcing": {
+      "revision": "33593df3e81fa3ec10239271dd2c100facac6de1",
+      "status": "new"
+    },
+    "github:OpenSenseNova/SenseNova-Realita": {
+      "revision": "a1441c2c15a4f2fae312bacb2f58ed23d1605ebc",
+      "status": "new"
+    },
+    "github:kyutai-labs/moshi-rag": {
+      "revision": "8c6dfc101b7871baa428424bcdc583b74fb561d9",
+      "status": "new"
+    },
+    "github:AmphionTeam/AmphionLive": {
+      "revision": "80337366cbf59d566178c95795e59ecc597f2695",
+      "status": "new"
+    },
+    "arxiv:2603.11647": {
+      "revision": "abstract-sha256:63f47eea494ab78e6655337c7af719747467ba3cd1808a87580aaf3fdfb5c2d4",
+      "status": "new"
+    },
+    "github:QwenLM/Qwen3-Omni": {
+      "revision": "e4235853125589c789f06a2dd83e9f4126df5e9d",
+      "status": "new"
+    },
+    "hf:deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+      "revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+      "status": "new"
+    },
+    "hf:Qwen/Qwen4-35B-A3B": {
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "status": "new"
+    },
+    "hf:moonshotai/Kimi-K3.1-Pro": {
+      "revision": "c51ef0766d2cef8b78c972f97710245f9866c939",
+      "status": "new"
+    },
+    "hf:zai-org/GLM-5.3": {
+      "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+      "status": "new"
+    },
+    "github:MoonshotAI/Kimi-Linear": {
+      "revision": "8c1d85eb6b5f8fcefb15758691b0ce50b0827ce3",
+      "status": "new"
+    },
+    "hf:Qwen/Qwen-Image-2.1-Turbo": {
+      "revision": "fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+      "status": "new"
+    },
+    "github:ByteDance-Seed/Bagel": {
+      "revision": "a2fa77dd8caeefc41e6607ae0ec17408d3f4ee9f",
+      "status": "new"
+    },
+    "github:mem0ai/dolphinbench": {
+      "revision": "81cb6f8405b40a9e76089cef650806a80af06ea2",
+      "status": "new"
+    },
+    "arxiv:2501.00663": {
+      "revision": "abstract-sha256:947c8ff2ea48f4b4a6fceab6068e137bb6635c22bca7a90a7bad37e4245793fa",
+      "status": "new"
+    },
+    "github:ContinualAI/avalanche": {
+      "revision": "eb075be393e1f458b2c352514ff6c17b5a2c0f4e",
+      "status": "new"
+    },
+    "github:Infini-AI-Lab/hermit": {
+      "revision": "0df7a62422c61a5650f4d53ba25d2c102afaf826",
+      "status": "new"
+    },
+    "github:awslabs/uaef": {
+      "revision": "ecd01ecddbb093c7e8bc47e701162647d943d751",
+      "status": "new"
+    },
+    "github:NVlabs/alpamayo2-edge": {
+      "revision": "02f55a7aeabc1a2b9f7a80445c08e40bddc89f5e",
+      "status": "new"
+    },
+    "github:seal-rg/recurrent-pretraining": {
+      "revision": "1ea7220ec7eb42d13e89db0663df254d0bcdc28e",
+      "status": "new"
+    },
+    "github:vllm-project/vllm": {
+      "revision": "6038f08e0638d82c2cacae8eea5c5bf228dce829",
+      "status": "new"
+    },
+    "github:sgl-project/sglang": {
+      "revision": "d9b9622b938a1b076760b0d0b6e23637a0b898a9",
+      "status": "new"
+    },
+    "github:deepseek-ai/DeepSeek-V3": {
+      "revision": "9b4e9788e4a3a731f7567338ed15d3ec549ce03b",
+      "status": "new"
+    }
+  }
+}
