@@ -1,0 +1,18 @@
+model:
+  vocab_size: 32000
+  d_model: 2048
+  n_heads: 16
+  n_layers: 24
+  n_experts: 32
+  top_k: 2
+  max_seq_len: 8192
+  dropout: 0.0
+  recurrent_state_size: 2048
+training:
+  batch_size: 2
+  seq_len: 2048
+  learning_rate: 0.0002
+  weight_decay: 0.1
+  seed: 996
+  steps: 100000
+  device: cuda

@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(BlitzModelRuntime LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_library(blitz_runtime STATIC src/runtime.cpp)
+target_include_directories(blitz_runtime PUBLIC include)
+add_executable(blitz_runtime_demo src/main.cpp)
+target_link_libraries(blitz_runtime_demo PRIVATE blitz_runtime)

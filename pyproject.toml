@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blitzmodel"
+version = "0.1.0"
+description = "Blitz cognitive foundation model research scaffold"
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.4",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+train = ["datasets>=3.0", "safetensors>=0.4", "accelerate>=1.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,18 @@
+name: validate
+on:
+  push:
+  pull_request:
+
+jobs:
+  runtime:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure runtime
+        run: cmake -S runtime -B runtime/build
+      - name: Build runtime
+        run: cmake --build runtime/build --config Release
+      - name: Run runtime smoke test
+        run: runtime/build/Release/blitz_runtime_demo.exe
+      - name: Compile Python sources
+        run: python -m compileall -q src tests
