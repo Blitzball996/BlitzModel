@@ -1,0 +1,83 @@
+{
+  "domains": [
+    "pen"
+  ],
+  "mode": "branch",
+  "seed": 996,
+  "steps": 400,
+  "batch_per_domain": 64,
+  "train_counts": {
+    "pen": 7223
+  },
+  "frozen_domains": [
+    "dock",
+    "robot"
+  ],
+  "train_seconds": 6.741230999999971,
+  "device": "cuda",
+  "losses": [
+    [
+      1,
+      1.1145609617233276
+    ],
+    [
+      100,
+      0.20683136582374573
+    ],
+    [
+      200,
+      0.15170197188854218
+    ],
+    [
+      300,
+      0.21887406706809998
+    ],
+    [
+      400,
+      0.1258106529712677
+    ]
+  ],
+  "parameters": 98511,
+  "updated_parameters": 1361,
+  "frozen_tensors_verified": true,
+  "test": {
+    "pen": {
+      "test_transitions": 3169,
+      "test_episodes": 3169,
+      "state_mae": 0.20521314442157745,
+      "hold_mae": 0.49209529161453247,
+      "linear_mae": 0.1776045858860016,
+      "changed_commands": 1550,
+      "recorded_subset_mae": 0.20590049028396606,
+      "swapped_vs_recorded_mae": 0.25530433654785156,
+      "policy_mae": 0.11569646000862122,
+      "mean_command_mae": 0.48871809244155884
+    }
+  },
+  "closed_loop": {
+    "nominal": {
+      "episodes": 32,
+      "successes": 32,
+      "mean_steps": 7.0625,
+      "reasons": {
+        "docked": 32
+      }
+    },
+    "gust": {
+      "episodes": 32,
+      "successes": 32,
+      "mean_steps": 7.53125,
+      "reasons": {
+        "docked": 32
+      }
+    },
+    "jam": {
+      "episodes": 32,
+      "successes": 0,
+      "mean_steps": 2.0,
+      "reasons": {
+        "repeated_mismatch": 32
+      }
+    }
+  }
+}

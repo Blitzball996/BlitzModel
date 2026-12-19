@@ -1,5 +1,9 @@
 # BlitzModel
 
+**[Start here · 中文交付总览](showcase/README.md)** · [File index](showcase/FILES.zh-CN.md) · [Download the project](https://github.com/Blitzball996/BlitzModel/archive/refs/heads/master.zip)
+
+Extract the archive and open `showcase/Blitz-交互实验室.html` in a browser. Choose **亲自推一把** to change the direction and strength of a push, then compare four controllers offline. The simulation runs locally and has no hardware connection.
+
 [Shared world model and task branches](FOUNDATION.zh-CN.md) · [Closed-loop simulator](EMBODIED.zh-CN.md) · [Scene observation](SCENE.zh-CN.md) · [Model adapters](PROVIDERS.zh-CN.md) (Chinese guides)
 
 [Local Chinese dialogue and episodic planning](DIALOGUE.zh-CN.md) · [Paired simulator interventions](INTERVENTIONS.zh-CN.md)
@@ -32,4 +36,4 @@ python -m blitzmodel.train --config configs/blitz_local.yaml --data data/pen/tra
 python -m blitzmodel.evaluate --checkpoint checkpoints/pen.pt --data data/pen/train.jsonl --val-data data/pen/valid.jsonl
 ```
 
-The optional converter fetches the [UCI pen dataset](https://doi.org/10.24432/C5MG6K) and checks its SHA-256. No training data or model weights are in Git. The reported single-seed result concerns a short handwriting forecast. General language, physical reasoning, robotics and large-scale performance remain unmeasured. The C++ runtime needs host-supplied adapters and independent evidence.
+The optional converter fetches the [UCI pen dataset](https://doi.org/10.24432/C5MG6K) and checks its SHA-256. The [reference checkpoint](showcase/model/README.md) contains a small shared model for three tasks. Raw training data, private feedback and third-party model files are excluded. The reported single-seed result concerns a short handwriting forecast. General language, physical reasoning, robotics and large-scale performance remain unmeasured. The C++ runtime needs host-supplied adapters and independent evidence.

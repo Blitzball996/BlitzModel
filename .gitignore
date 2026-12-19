@@ -9,5 +9,8 @@ wandb/
 data/
 runs/
 *.pt
+!/showcase/model/world.pt
+/showcase/local/
+/showcase/browser/checks/
 *.sqlite*
 .pytest_cache/

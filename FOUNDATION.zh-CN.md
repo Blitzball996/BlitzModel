@@ -4,12 +4,12 @@
 
 ## 先选你想做的事
 
-在项目根目录使用已经安装项目的 Python。命令中的本机权重保存在 runs 下。新安装需要按下方步骤生成，Git 仓库不包含数据、权重、个人反馈或第三方可执行程序。
+在项目根目录使用已经安装项目的 Python。下方演示使用[随项目提供的三分支权重](showcase/model/README.md)。后文从零训练的命令把新权重写入 runs 目录。Git 仓库不包含原始训练集、个人反馈或第三方可执行程序。
 
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
-& $py -m blitzmodel.lab
-& $py -m blitzmodel.brain --checkpoint runs/v3/expanded/world.pt --job configs/loop.json
+& $py -m blitzmodel.lab --checkpoint showcase/model/world.pt
+& $py -m blitzmodel.brain --checkpoint showcase/model/world.pt --job configs/loop.json
 ```
 
 本机菜单 1 比较不同控制方式，2 看卡住后的处理，3 看图，4 选择分支训练，5 比较两条动作的预测，6 加载另一份权重。通过命令行传入 `--server`、`--vision`、`--mmproj` 可启用本地图文模型。不传时只做图像测量。另一个入口 [dialogue](DIALOGUE.zh-CN.md) 继续负责中文反馈和旧版录像规划，原有实验和权重可以独立使用。

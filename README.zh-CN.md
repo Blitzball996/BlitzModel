@@ -1,5 +1,9 @@
 # BlitzModel
 
+**[交付总览与启动说明](showcase/README.md)** · [逐文件索引](showcase/FILES.zh-CN.md) · [下载完整项目](https://github.com/Blitzball996/BlitzModel/archive/refs/heads/master.zip)
+
+下载后解压，用浏览器打开 `showcase/Blitz-交互实验室.html`。点“亲自推一把”即可离线改变推力，比较四种方法怎样让滑块停稳。停靠实验只在模拟器里运行。
+
 [共享世界模型与分支训练](FOUNDATION.zh-CN.md) · [模拟停靠与故障测试](EMBODIED.zh-CN.md) · [场景观察](SCENE.zh-CN.md) · [调用其他模型](PROVIDERS.zh-CN.md)
 
 [中文对话、反馈纠错与视觉记忆](DIALOGUE.zh-CN.md) · [模拟杯的配对干预与决策成本](INTERVENTIONS.zh-CN.md)
@@ -16,7 +20,7 @@
 
 BlitzModel 同时学习读文字、观察当前状态、估计下一步动作和预测动作之后的变化。可以用本地文本训练，也可以加入有时间关系的图片、事件和动作记录。只提供文字时，训练器不会编造画面或动作。
 
-**第一次使用**请打开[训练教程](TRAINING.md)。已经有训练文件的用户可以直接跳到“用你自己的数据”。本仓库不含训练权重或私有数据。
+**第一次使用**请打开[训练教程](TRAINING.md)。已有训练文件可直接跳到“用你自己的数据”。仓库附[共享模型参考权重与数据来源](showcase/model/README.md)，不含原始训练集、个人反馈或第三方大模型。
 
 | 配置 | 可训练参数 | 用途 |
 | --- | ---: | --- |

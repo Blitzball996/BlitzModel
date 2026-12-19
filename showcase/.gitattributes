@@ -1,0 +1,6 @@
+*.cmd text eol=crlf
+*.html text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.pt binary
+*.png binary

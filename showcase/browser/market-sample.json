@@ -1,0 +1,218 @@
+[
+  {
+    "group": "desktop",
+    "repo": "browser-use/browser-use",
+    "url": "https://github.com/browser-use/browser-use",
+    "stars": 123883,
+    "forks": 13905,
+    "created": "2024-10-31",
+    "asof": "Sat, 19 Dec 2026 11:32:57 GMT"
+  },
+  {
+    "group": "desktop",
+    "repo": "openinterpreter/openinterpreter",
+    "url": "https://github.com/openinterpreter/openinterpreter",
+    "stars": 69095,
+    "forks": 5957,
+    "created": "2023-07-14",
+    "asof": "Sat, 19 Dec 2026 11:32:57 GMT"
+  },
+  {
+    "group": "desktop",
+    "repo": "zai-org/Open-AutoGLM",
+    "url": "https://github.com/zai-org/Open-AutoGLM",
+    "stars": 26810,
+    "forks": 4079,
+    "created": "2025-12-08",
+    "asof": "Sat, 19 Dec 2026 11:32:57 GMT"
+  },
+  {
+    "group": "desktop",
+    "repo": "bytedance/UI-TARS-desktop",
+    "url": "https://github.com/bytedance/UI-TARS-desktop",
+    "stars": 39602,
+    "forks": 4085,
+    "created": "2025-01-19",
+    "asof": "Sat, 19 Dec 2026 11:32:57 GMT"
+  },
+  {
+    "group": "world",
+    "repo": "Tencent-Hunyuan/HY-WorldPlay",
+    "url": "https://github.com/Tencent-Hunyuan/HY-WorldPlay",
+    "stars": 1650,
+    "forks": 150,
+    "created": "2025-12-10",
+    "asof": "Sat, 19 Dec 2026 11:33:11 GMT"
+  },
+  {
+    "group": "world",
+    "repo": "Tencent-Hunyuan/HunyuanWorld-1.0",
+    "url": "https://github.com/Tencent-Hunyuan/HunyuanWorld-1.0",
+    "stars": 3029,
+    "forks": 285,
+    "created": "2025-07-18",
+    "asof": "Sat, 19 Dec 2026 11:33:10 GMT"
+  },
+  {
+    "group": "world",
+    "repo": "facebookresearch/vjepa2",
+    "url": "https://github.com/facebookresearch/vjepa2",
+    "stars": 5029,
+    "forks": 612,
+    "created": "2025-04-25",
+    "asof": "Sat, 19 Dec 2026 11:33:10 GMT"
+  },
+  {
+    "group": "world",
+    "repo": "NVIDIA/cosmos",
+    "url": "https://github.com/NVIDIA/cosmos",
+    "stars": 12646,
+    "forks": 994,
+    "created": "2024-12-30",
+    "asof": "Sat, 19 Dec 2026 11:33:10 GMT"
+  },
+  {
+    "group": "video",
+    "repo": "Wan-Video/Wan2.1",
+    "url": "https://github.com/Wan-Video/Wan2.1",
+    "stars": 17749,
+    "forks": 4305,
+    "created": "2025-02-25",
+    "asof": "Sat, 19 Dec 2026 11:33:22 GMT"
+  },
+  {
+    "group": "video",
+    "repo": "Wan-Video/Wan2.2",
+    "url": "https://github.com/Wan-Video/Wan2.2",
+    "stars": 20284,
+    "forks": 2870,
+    "created": "2025-07-28",
+    "asof": "Sat, 19 Dec 2026 11:33:22 GMT"
+  },
+  {
+    "group": "video",
+    "repo": "zai-org/CogVideo",
+    "url": "https://github.com/zai-org/CogVideo",
+    "stars": 13406,
+    "forks": 1427,
+    "created": "2022-05-29",
+    "asof": "Sat, 19 Dec 2026 11:33:23 GMT"
+  },
+  {
+    "group": "video",
+    "repo": "Lightricks/LTX-Video",
+    "url": "https://github.com/Lightricks/LTX-Video",
+    "stars": 11769,
+    "forks": 1308,
+    "created": "2024-11-20",
+    "asof": "Sat, 19 Dec 2026 11:33:23 GMT"
+  },
+  {
+    "group": "robot",
+    "repo": "huggingface/lerobot",
+    "url": "https://github.com/huggingface/lerobot",
+    "stars": 29566,
+    "forks": 6289,
+    "created": "2024-01-26",
+    "asof": "Sat, 19 Dec 2026 11:33:36 GMT"
+  },
+  {
+    "group": "robot",
+    "repo": "Physical-Intelligence/openpi",
+    "url": "https://github.com/Physical-Intelligence/openpi",
+    "stars": 15048,
+    "forks": 2716,
+    "created": "2024-10-21",
+    "asof": "Sat, 19 Dec 2026 11:33:36 GMT"
+  },
+  {
+    "group": "robot",
+    "repo": "openvla/openvla",
+    "url": "https://github.com/openvla/openvla",
+    "stars": 7426,
+    "forks": 889,
+    "created": "2024-06-13",
+    "asof": "Sat, 19 Dec 2026 11:33:37 GMT"
+  },
+  {
+    "group": "memory",
+    "repo": "mem0ai/mem0",
+    "url": "https://github.com/mem0ai/mem0",
+    "stars": 70711,
+    "forks": 8472,
+    "created": "2023-06-20",
+    "asof": "Sat, 19 Dec 2026 11:33:49 GMT"
+  },
+  {
+    "group": "memory",
+    "repo": "getzep/graphiti",
+    "url": "https://github.com/getzep/graphiti",
+    "stars": 33678,
+    "forks": 3493,
+    "created": "2024-08-08",
+    "asof": "Sat, 19 Dec 2026 11:33:49 GMT"
+  },
+  {
+    "group": "memory",
+    "repo": "letta-ai/letta",
+    "url": "https://github.com/letta-ai/letta",
+    "stars": 25771,
+    "forks": 2707,
+    "created": "2023-10-11",
+    "asof": "Sat, 19 Dec 2026 11:33:50 GMT"
+  },
+  {
+    "group": "memory",
+    "repo": "langchain-ai/langmem",
+    "url": "https://github.com/langchain-ai/langmem",
+    "stars": 1825,
+    "forks": 215,
+    "created": "2025-01-21",
+    "asof": "Sat, 19 Dec 2026 11:33:50 GMT"
+  },
+  {
+    "group": "local",
+    "repo": "ggml-org/llama.cpp",
+    "url": "https://github.com/ggml-org/llama.cpp",
+    "stars": 139826,
+    "forks": 27425,
+    "created": "2023-03-10",
+    "asof": "Sat, 19 Dec 2026 11:34:03 GMT"
+  },
+  {
+    "group": "local",
+    "repo": "ollama/ollama",
+    "url": "https://github.com/ollama/ollama",
+    "stars": 190694,
+    "forks": 19710,
+    "created": "2023-06-26",
+    "asof": "Sat, 19 Dec 2026 11:34:03 GMT"
+  },
+  {
+    "group": "local",
+    "repo": "mlc-ai/mlc-llm",
+    "url": "https://github.com/mlc-ai/mlc-llm",
+    "stars": 23530,
+    "forks": 2196,
+    "created": "2023-04-29",
+    "asof": "Sat, 19 Dec 2026 11:34:05 GMT"
+  },
+  {
+    "group": "local",
+    "repo": "tinygrad/tinygrad",
+    "url": "https://github.com/tinygrad/tinygrad",
+    "stars": 34251,
+    "forks": 4465,
+    "created": "2020-10-18",
+    "asof": "Sat, 19 Dec 2026 11:34:05 GMT"
+  },
+  {
+    "group": "robot",
+    "repo": "isaac-sim/IsaacLab",
+    "url": "https://github.com/isaac-sim/IsaacLab",
+    "stars": 8901,
+    "forks": 4062,
+    "created": "2022-11-16",
+    "asof": "Sat, 19 Dec 2026 11:35:46 GMT"
+  }
+]

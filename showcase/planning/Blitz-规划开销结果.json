@@ -1,0 +1,63 @@
+{
+  "device": "cpu",
+  "threads": 2,
+  "torch": "2.14.1+cu130",
+  "runs": [
+    {
+      "checkpoint": "runs/world996/best.pt",
+      "windows": 90,
+      "independent_recordings": 5,
+      "blend_weight": 0.5,
+      "median_ms": {
+        "direct": 3.2008999987738207,
+        "full": 5.138550000992836
+      },
+      "time_saved_pct": 37.7081083543925,
+      "all_windows_mae": {
+        "direct": 0.14401350915431976,
+        "full": 0.14237987995147705
+      },
+      "direct_relative_error_increase_pct": 1.1473736341113927,
+      "hypothetical_rejection_fallback": {
+        "original": {
+          "accepted": 47,
+          "hold_last_observed_control": 0.2076898068189621,
+          "use_clipped_policy": 0.16051650047302246
+        },
+        "recall": {
+          "accepted": 34,
+          "hold_last_observed_control": 0.2376358062028885,
+          "use_clipped_policy": 0.15420544147491455
+        }
+      }
+    },
+    {
+      "checkpoint": "runs/world-997-0.25/best.pt",
+      "windows": 90,
+      "independent_recordings": 5,
+      "blend_weight": 0.5,
+      "median_ms": {
+        "direct": 3.616249998231069,
+        "full": 6.381599998348975
+      },
+      "time_saved_pct": 43.33317664587795,
+      "all_windows_mae": {
+        "direct": 0.14288581907749176,
+        "full": 0.14197653532028198
+      },
+      "direct_relative_error_increase_pct": 0.6404465041765839,
+      "hypothetical_rejection_fallback": {
+        "original": {
+          "accepted": 54,
+          "hold_last_observed_control": 0.19601254165172577,
+          "use_clipped_policy": 0.15714788436889648
+        },
+        "recall": {
+          "accepted": 38,
+          "hold_last_observed_control": 0.2331366091966629,
+          "use_clipped_policy": 0.14986039698123932
+        }
+      }
+    }
+  ]
+}
