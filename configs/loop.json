@@ -1,0 +1,64 @@
+[
+  {
+    "id": "trial",
+    "task": "simulate",
+    "input": {
+      "seed": 10005,
+      "scenario": "gust",
+      "policy": "shared"
+    }
+  },
+  {
+    "id": "baseline",
+    "task": "simulate",
+    "input": {
+      "seed": 10005,
+      "scenario": "gust",
+      "policy": "open"
+    }
+  },
+  {
+    "id": "before_gust",
+    "task": "imagine",
+    "input": {
+      "domain": "dock",
+      "observation": {
+        "$ref": "trial.trajectory.1.observation"
+      },
+      "candidates": [
+        [
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          {
+            "$ref": "trial.trajectory.1.action"
+          }
+        ]
+      ],
+      "goal": [
+        {
+          "$ref": "trial.trajectory.1.observation.4"
+        },
+        {
+          "$ref": "trial.trajectory.1.observation.5"
+        },
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "jam",
+    "task": "simulate",
+    "input": {
+      "seed": 10005,
+      "scenario": "jam",
+      "policy": "shared"
+    }
+  }
+]

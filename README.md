@@ -1,5 +1,7 @@
 # BlitzModel
 
+[Shared world model and task branches](FOUNDATION.zh-CN.md) · [Closed-loop simulator](EMBODIED.zh-CN.md) · [Scene observation](SCENE.zh-CN.md) · [Model adapters](PROVIDERS.zh-CN.md) (Chinese guides)
+
 [Local Chinese dialogue and episodic planning](DIALOGUE.zh-CN.md) · [Paired simulator interventions](INTERVENTIONS.zh-CN.md)
 
 With trained assets available, run `python -m blitzmodel.dialogue --session runs/local-chat/last-request.json --memory runs/local-chat/feedback.sqlite`. Planning and reversible feedback run on CPU. Free-form writing uses an optional separate local language model.

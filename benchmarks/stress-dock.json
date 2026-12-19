@@ -1,0 +1,558 @@
+{
+  "format": "blitz-dock-stress-v1",
+  "simulation_only": true,
+  "scope": "Exploratory fixed perturbations, not used for training or tuning. 32 paired starts reused across cases, not 160 independent starts. Failures include the standard guard stops, not just policy misses.",
+  "checkpoint": "runs/v3/expanded/world.pt",
+  "checkpoint_sha256": "71dabe08f2591019efc9ccf4995c81269ee653b768d866756222a12aa5591baa",
+  "max_steps": 24,
+  "repeated_mismatch_threshold": 0.03,
+  "seed_assignment": "Start at 30000, enumerate the Cartesian product in order, angle fastest. Use the same seed-to-pulse assignment for all gust cases and policies.",
+  "pulse_grid": {
+    "tick": [
+      1,
+      4
+    ],
+    "norm": [
+      0.06,
+      0.15
+    ],
+    "angle_degrees": [
+      22.5,
+      67.5,
+      112.5,
+      157.5,
+      202.5,
+      247.5,
+      292.5,
+      337.5
+    ]
+  },
+  "cases": {
+    "reference": {
+      "velocity_retention": 0.82,
+      "gust": false
+    },
+    "shifted_gust": {
+      "velocity_retention": 0.82,
+      "gust": true
+    },
+    "higher_drag": {
+      "velocity_retention": 0.7,
+      "gust": false
+    },
+    "lower_drag": {
+      "velocity_retention": 0.94,
+      "gust": false
+    },
+    "higher_drag_gust": {
+      "velocity_retention": 0.7,
+      "gust": true
+    },
+    "lower_drag_gust": {
+      "velocity_retention": 0.94,
+      "gust": true
+    }
+  },
+  "stress_excluding_reference": {
+    "shared": {
+      "trials": 160,
+      "successes": 153,
+      "success_rate": 0.95625,
+      "failures": {
+        "repeated_mismatch": 7
+      },
+      "mean_steps_all": 8.6875
+    },
+    "model": {
+      "trials": 160,
+      "successes": 150,
+      "success_rate": 0.9375,
+      "failures": {
+        "repeated_mismatch": 10
+      },
+      "mean_steps_all": 8.4875
+    },
+    "pd": {
+      "trials": 160,
+      "successes": 149,
+      "success_rate": 0.93125,
+      "failures": {
+        "repeated_mismatch": 11
+      },
+      "mean_steps_all": 12.3875
+    },
+    "open": {
+      "trials": 160,
+      "successes": 1,
+      "success_rate": 0.00625,
+      "failures": {
+        "budget": 94,
+        "observation_limit": 3,
+        "predicted_limit": 48,
+        "repeated_mismatch": 14
+      },
+      "mean_steps_all": 18.175
+    }
+  },
+  "results": {
+    "reference": {
+      "shared": {
+        "trials": 32,
+        "successes": 32,
+        "success_rate": 1.0,
+        "failures": {},
+        "mean_steps_all": 6.875,
+        "pulses_applied": 0,
+        "failed_seeds": {}
+      },
+      "model": {
+        "trials": 32,
+        "successes": 32,
+        "success_rate": 1.0,
+        "failures": {},
+        "mean_steps_all": 6.96875,
+        "pulses_applied": 0,
+        "failed_seeds": {}
+      },
+      "pd": {
+        "trials": 32,
+        "successes": 32,
+        "success_rate": 1.0,
+        "failures": {},
+        "mean_steps_all": 11.40625,
+        "pulses_applied": 0,
+        "failed_seeds": {}
+      },
+      "open": {
+        "trials": 32,
+        "successes": 32,
+        "success_rate": 1.0,
+        "failures": {},
+        "mean_steps_all": 6.96875,
+        "pulses_applied": 0,
+        "failed_seeds": {}
+      }
+    },
+    "shifted_gust": {
+      "shared": {
+        "trials": 32,
+        "successes": 32,
+        "success_rate": 1.0,
+        "failures": {},
+        "mean_steps_all": 8.125,
+        "pulses_applied": 32,
+        "failed_seeds": {}
+      },
+      "model": {
+        "trials": 32,
+        "successes": 32,
+        "success_rate": 1.0,
+        "failures": {},
+        "mean_steps_all": 8.0625,
+        "pulses_applied": 32,
+        "failed_seeds": {}
+      },
+      "pd": {
+        "trials": 32,
+        "successes": 32,
+        "success_rate": 1.0,
+        "failures": {},
+        "mean_steps_all": 12.25,
+        "pulses_applied": 32,
+        "failed_seeds": {}
+      },
+      "open": {
+        "trials": 32,
+        "successes": 0,
+        "success_rate": 0.0,
+        "failures": {
+          "budget": 24,
+          "predicted_limit": 8
+        },
+        "mean_steps_all": 20.21875,
+        "pulses_applied": 32,
+        "failed_seeds": {
+          "30000": "budget",
+          "30001": "budget",
+          "30002": "budget",
+          "30003": "budget",
+          "30004": "budget",
+          "30005": "budget",
+          "30006": "budget",
+          "30007": "budget",
+          "30008": "budget",
+          "30009": "budget",
+          "30010": "budget",
+          "30011": "predicted_limit",
+          "30012": "predicted_limit",
+          "30013": "predicted_limit",
+          "30014": "budget",
+          "30015": "budget",
+          "30016": "budget",
+          "30017": "budget",
+          "30018": "budget",
+          "30019": "budget",
+          "30020": "budget",
+          "30021": "budget",
+          "30022": "budget",
+          "30023": "budget",
+          "30024": "predicted_limit",
+          "30025": "predicted_limit",
+          "30026": "predicted_limit",
+          "30027": "budget",
+          "30028": "predicted_limit",
+          "30029": "predicted_limit",
+          "30030": "budget",
+          "30031": "budget"
+        }
+      }
+    },
+    "higher_drag": {
+      "shared": {
+        "trials": 32,
+        "successes": 32,
+        "success_rate": 1.0,
+        "failures": {},
+        "mean_steps_all": 7.3125,
+        "pulses_applied": 0,
+        "failed_seeds": {}
+      },
+      "model": {
+        "trials": 32,
+        "successes": 32,
+        "success_rate": 1.0,
+        "failures": {},
+        "mean_steps_all": 7.46875,
+        "pulses_applied": 0,
+        "failed_seeds": {}
+      },
+      "pd": {
+        "trials": 32,
+        "successes": 32,
+        "success_rate": 1.0,
+        "failures": {},
+        "mean_steps_all": 9.375,
+        "pulses_applied": 0,
+        "failed_seeds": {}
+      },
+      "open": {
+        "trials": 32,
+        "successes": 0,
+        "success_rate": 0.0,
+        "failures": {
+          "budget": 32
+        },
+        "mean_steps_all": 24.0,
+        "pulses_applied": 0,
+        "failed_seeds": {
+          "30000": "budget",
+          "30001": "budget",
+          "30002": "budget",
+          "30003": "budget",
+          "30004": "budget",
+          "30005": "budget",
+          "30006": "budget",
+          "30007": "budget",
+          "30008": "budget",
+          "30009": "budget",
+          "30010": "budget",
+          "30011": "budget",
+          "30012": "budget",
+          "30013": "budget",
+          "30014": "budget",
+          "30015": "budget",
+          "30016": "budget",
+          "30017": "budget",
+          "30018": "budget",
+          "30019": "budget",
+          "30020": "budget",
+          "30021": "budget",
+          "30022": "budget",
+          "30023": "budget",
+          "30024": "budget",
+          "30025": "budget",
+          "30026": "budget",
+          "30027": "budget",
+          "30028": "budget",
+          "30029": "budget",
+          "30030": "budget",
+          "30031": "budget"
+        }
+      }
+    },
+    "lower_drag": {
+      "shared": {
+        "trials": 32,
+        "successes": 32,
+        "success_rate": 1.0,
+        "failures": {},
+        "mean_steps_all": 10.375,
+        "pulses_applied": 0,
+        "failed_seeds": {}
+      },
+      "model": {
+        "trials": 32,
+        "successes": 32,
+        "success_rate": 1.0,
+        "failures": {},
+        "mean_steps_all": 10.25,
+        "pulses_applied": 0,
+        "failed_seeds": {}
+      },
+      "pd": {
+        "trials": 32,
+        "successes": 31,
+        "success_rate": 0.96875,
+        "failures": {
+          "repeated_mismatch": 1
+        },
+        "mean_steps_all": 16.5,
+        "pulses_applied": 0,
+        "failed_seeds": {
+          "30031": "repeated_mismatch"
+        }
+      },
+      "open": {
+        "trials": 32,
+        "successes": 0,
+        "success_rate": 0.0,
+        "failures": {
+          "budget": 5,
+          "observation_limit": 2,
+          "predicted_limit": 23,
+          "repeated_mismatch": 2
+        },
+        "mean_steps_all": 14.4375,
+        "pulses_applied": 0,
+        "failed_seeds": {
+          "30000": "budget",
+          "30001": "predicted_limit",
+          "30002": "predicted_limit",
+          "30003": "observation_limit",
+          "30004": "predicted_limit",
+          "30005": "budget",
+          "30006": "predicted_limit",
+          "30007": "predicted_limit",
+          "30008": "budget",
+          "30009": "predicted_limit",
+          "30010": "budget",
+          "30011": "predicted_limit",
+          "30012": "predicted_limit",
+          "30013": "predicted_limit",
+          "30014": "predicted_limit",
+          "30015": "predicted_limit",
+          "30016": "predicted_limit",
+          "30017": "predicted_limit",
+          "30018": "predicted_limit",
+          "30019": "repeated_mismatch",
+          "30020": "predicted_limit",
+          "30021": "predicted_limit",
+          "30022": "budget",
+          "30023": "predicted_limit",
+          "30024": "predicted_limit",
+          "30025": "predicted_limit",
+          "30026": "predicted_limit",
+          "30027": "predicted_limit",
+          "30028": "predicted_limit",
+          "30029": "predicted_limit",
+          "30030": "observation_limit",
+          "30031": "repeated_mismatch"
+        }
+      }
+    },
+    "higher_drag_gust": {
+      "shared": {
+        "trials": 32,
+        "successes": 29,
+        "success_rate": 0.90625,
+        "failures": {
+          "repeated_mismatch": 3
+        },
+        "mean_steps_all": 7.5,
+        "pulses_applied": 32,
+        "failed_seeds": {
+          "30024": "repeated_mismatch",
+          "30028": "repeated_mismatch",
+          "30029": "repeated_mismatch"
+        }
+      },
+      "model": {
+        "trials": 32,
+        "successes": 29,
+        "success_rate": 0.90625,
+        "failures": {
+          "repeated_mismatch": 3
+        },
+        "mean_steps_all": 7.5,
+        "pulses_applied": 32,
+        "failed_seeds": {
+          "30024": "repeated_mismatch",
+          "30028": "repeated_mismatch",
+          "30029": "repeated_mismatch"
+        }
+      },
+      "pd": {
+        "trials": 32,
+        "successes": 29,
+        "success_rate": 0.90625,
+        "failures": {
+          "repeated_mismatch": 3
+        },
+        "mean_steps_all": 9.28125,
+        "pulses_applied": 32,
+        "failed_seeds": {
+          "30024": "repeated_mismatch",
+          "30028": "repeated_mismatch",
+          "30029": "repeated_mismatch"
+        }
+      },
+      "open": {
+        "trials": 32,
+        "successes": 1,
+        "success_rate": 0.03125,
+        "failures": {
+          "budget": 28,
+          "repeated_mismatch": 3
+        },
+        "mean_steps_all": 21.65625,
+        "pulses_applied": 32,
+        "failed_seeds": {
+          "30000": "budget",
+          "30001": "budget",
+          "30002": "budget",
+          "30003": "budget",
+          "30004": "budget",
+          "30005": "budget",
+          "30007": "budget",
+          "30008": "budget",
+          "30009": "budget",
+          "30010": "budget",
+          "30011": "budget",
+          "30012": "budget",
+          "30013": "budget",
+          "30014": "budget",
+          "30015": "budget",
+          "30016": "budget",
+          "30017": "budget",
+          "30018": "budget",
+          "30019": "budget",
+          "30020": "budget",
+          "30021": "budget",
+          "30022": "budget",
+          "30023": "budget",
+          "30024": "repeated_mismatch",
+          "30025": "budget",
+          "30026": "budget",
+          "30027": "budget",
+          "30028": "repeated_mismatch",
+          "30029": "repeated_mismatch",
+          "30030": "budget",
+          "30031": "budget"
+        }
+      }
+    },
+    "lower_drag_gust": {
+      "shared": {
+        "trials": 32,
+        "successes": 28,
+        "success_rate": 0.875,
+        "failures": {
+          "repeated_mismatch": 4
+        },
+        "mean_steps_all": 10.125,
+        "pulses_applied": 32,
+        "failed_seeds": {
+          "30021": "repeated_mismatch",
+          "30024": "repeated_mismatch",
+          "30028": "repeated_mismatch",
+          "30029": "repeated_mismatch"
+        }
+      },
+      "model": {
+        "trials": 32,
+        "successes": 25,
+        "success_rate": 0.78125,
+        "failures": {
+          "repeated_mismatch": 7
+        },
+        "mean_steps_all": 9.15625,
+        "pulses_applied": 32,
+        "failed_seeds": {
+          "30018": "repeated_mismatch",
+          "30021": "repeated_mismatch",
+          "30024": "repeated_mismatch",
+          "30025": "repeated_mismatch",
+          "30026": "repeated_mismatch",
+          "30028": "repeated_mismatch",
+          "30029": "repeated_mismatch"
+        }
+      },
+      "pd": {
+        "trials": 32,
+        "successes": 25,
+        "success_rate": 0.78125,
+        "failures": {
+          "repeated_mismatch": 7
+        },
+        "mean_steps_all": 14.53125,
+        "pulses_applied": 32,
+        "failed_seeds": {
+          "30018": "repeated_mismatch",
+          "30021": "repeated_mismatch",
+          "30024": "repeated_mismatch",
+          "30025": "repeated_mismatch",
+          "30026": "repeated_mismatch",
+          "30028": "repeated_mismatch",
+          "30029": "repeated_mismatch"
+        }
+      },
+      "open": {
+        "trials": 32,
+        "successes": 0,
+        "success_rate": 0.0,
+        "failures": {
+          "budget": 5,
+          "observation_limit": 1,
+          "predicted_limit": 17,
+          "repeated_mismatch": 9
+        },
+        "mean_steps_all": 10.5625,
+        "pulses_applied": 32,
+        "failed_seeds": {
+          "30000": "predicted_limit",
+          "30001": "predicted_limit",
+          "30002": "predicted_limit",
+          "30003": "predicted_limit",
+          "30004": "budget",
+          "30005": "predicted_limit",
+          "30006": "predicted_limit",
+          "30007": "predicted_limit",
+          "30008": "predicted_limit",
+          "30009": "predicted_limit",
+          "30010": "predicted_limit",
+          "30011": "predicted_limit",
+          "30012": "predicted_limit",
+          "30013": "predicted_limit",
+          "30014": "repeated_mismatch",
+          "30015": "observation_limit",
+          "30016": "budget",
+          "30017": "predicted_limit",
+          "30018": "repeated_mismatch",
+          "30019": "predicted_limit",
+          "30020": "predicted_limit",
+          "30021": "repeated_mismatch",
+          "30022": "repeated_mismatch",
+          "30023": "budget",
+          "30024": "repeated_mismatch",
+          "30025": "repeated_mismatch",
+          "30026": "repeated_mismatch",
+          "30027": "budget",
+          "30028": "repeated_mismatch",
+          "30029": "repeated_mismatch",
+          "30030": "predicted_limit",
+          "30031": "budget"
+        }
+      }
+    }
+  }
+}

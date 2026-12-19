@@ -1,0 +1,31 @@
+[
+  {
+    "id": "scene",
+    "task": "scene",
+    "input": {}
+  },
+  {
+    "id": "experiment",
+    "task": "simulate",
+    "input": {
+      "seed": 10005,
+      "scenario": "gust",
+      "policy": "shared"
+    }
+  },
+  {
+    "id": "summary",
+    "task": "text",
+    "optional": true,
+    "input": {
+      "prompt": {
+        "$join": [
+          "请将以下图像描述忠实翻译成一句中文，以“视觉模型推测（未经核实），”开头。只翻译原文，不补充动作、结果或解释。原文如下。",
+          {
+            "$ref": "scene.frames.0.description"
+          }
+        ]
+      }
+    }
+  }
+]

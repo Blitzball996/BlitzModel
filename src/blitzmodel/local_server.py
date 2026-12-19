@@ -31,7 +31,7 @@ def _wait_ready(process, port, deadline):
 
 
 @contextmanager
-def llama_server(executable, weights, *, threads=4, startup_timeout=60.):
+def llama_server(executable, weights, *, threads=4, startup_timeout=60., mmproj=None):
     """Yield a ready port and reap only the child started by this call."""
     if type(threads) is not int or threads < 1:
         raise ValueError("threads must be a positive integer")
@@ -48,6 +48,17 @@ def llama_server(executable, weights, *, threads=4, startup_timeout=60.):
     args = [str(executable), "-m", str(weights), "--host", "127.0.0.1", "--port", str(port),
             "-t", str(threads), "--device", "none", "-ngl", "0", "-c", "2048", "-np", "1",
             "--alias", "blitz-local"]
+    if mmproj is not None:
+        projector = Path(mmproj).resolve()
+        if not projector.is_file():
+            raise FileNotFoundError(projector)
+        args.extend(["--mmproj", str(projector), "--no-mmproj-offload"])
+        # In llama.cpp b8508 the SmolVLM GGUF's typed template drops the media
+        # marker. Render the already-assembled content string without replacing it.
+        if "smolvlm" in weights.name.lower():
+            template = ("<|im_start|>{% for m in messages %}{{ m.role | capitalize }}:"
+                        "{{ m.content }}<end_of_utterance>\n{% endfor %}Assistant:")
+            args.extend(["--jinja", "--chat-template", template])
     deadline = time.monotonic() + startup_timeout
     process = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                stderr=subprocess.DEVNULL, shell=False,

@@ -1,5 +1,7 @@
 # BlitzModel
 
+[共享世界模型与分支训练](FOUNDATION.zh-CN.md) · [模拟停靠与故障测试](EMBODIED.zh-CN.md) · [场景观察](SCENE.zh-CN.md) · [调用其他模型](PROVIDERS.zh-CN.md)
+
 [中文对话、反馈纠错与视觉记忆](DIALOGUE.zh-CN.md) · [模拟杯的配对干预与决策成本](INTERVENTIONS.zh-CN.md)
 
 已有本地权重时，运行 `python -m blitzmodel.dialogue --session runs/local-chat/last-request.json --memory runs/local-chat/feedback.sqlite`，输入「玻璃杯 5档 瓷砖」或「看第45段第19帧」。规划支持离线复算，中文写作可选接入独立的本地语言模型。

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "seen",
+    "task": "scene"
+  },
+  {
+    "id": "forecast",
+    "task": "imagine",
+    "input": {
+      "domain": "robot",
+      "observation": {
+        "$ref": "seen.frames.0.rgb_grid"
+      }
+    }
+  },
+  {
+    "id": "compare",
+    "task": "check",
+    "input": {
+      "domain": "robot",
+      "previous": {
+        "$ref": "seen.frames.0.rgb_grid"
+      },
+      "observed": {
+        "$ref": "seen.frames.1.rgb_grid"
+      },
+      "predicted": {
+        "$ref": "forecast.forecasts.0.0"
+      }
+    }
+  }
+]

@@ -1,0 +1,725 @@
+{
+  "format": "blitz-world-audit-v1",
+  "domain_runs": {
+    "shared996": {
+      "sha256": "620645257b6ab082b5db06783279df2899c994f203fdf23cced82875eb3ba9a6",
+      "training": {
+        "domains": [
+          "dock",
+          "robot"
+        ],
+        "mode": "joint",
+        "seed": 996,
+        "steps": 600,
+        "batch_per_domain": 64,
+        "train_counts": {
+          "dock": 1425,
+          "robot": 3160
+        },
+        "frozen_domains": [],
+        "train_seconds": 21.826429400000052,
+        "device": "cuda",
+        "losses": [
+          [
+            1,
+            1.0025969743728638
+          ],
+          [
+            100,
+            0.2050534039735794
+          ],
+          [
+            200,
+            0.1868976503610611
+          ],
+          [
+            300,
+            0.18123355321586132
+          ],
+          [
+            400,
+            0.12943262979388237
+          ],
+          [
+            500,
+            0.1433386690914631
+          ],
+          [
+            600,
+            0.20550101436674595
+          ]
+        ],
+        "parameters": 97150,
+        "updated_parameters": 96958,
+        "frozen_tensors_verified": null,
+        "test": {
+          "dock": {
+            "test_transitions": 232,
+            "test_episodes": 32,
+            "state_mae": 0.005613572429865599,
+            "hold_mae": 0.04143470525741577,
+            "linear_mae": 0.004248732700943947,
+            "changed_commands": 202,
+            "recorded_subset_mae": 0.00535334600135684,
+            "swapped_vs_recorded_mae": 0.036126960068941116,
+            "policy_mae": 0.08180604875087738,
+            "mean_command_mae": 0.8049290180206299
+          },
+          "robot": {
+            "test_transitions": 395,
+            "test_episodes": 5,
+            "state_mae": 0.004465892445296049,
+            "hold_mae": 0.0051684994250535965,
+            "linear_mae": 0.005515580996870995,
+            "changed_commands": 395,
+            "recorded_subset_mae": 0.004465892445296049,
+            "swapped_vs_recorded_mae": 0.005950449034571648,
+            "policy_mae": 0.03806665167212486,
+            "mean_command_mae": 0.17456282675266266
+          }
+        },
+        "closed_loop": {
+          "nominal": {
+            "episodes": 32,
+            "successes": 32,
+            "mean_steps": 7.0625,
+            "reasons": {
+              "docked": 32
+            }
+          },
+          "gust": {
+            "episodes": 32,
+            "successes": 32,
+            "mean_steps": 7.53125,
+            "reasons": {
+              "docked": 32
+            }
+          },
+          "jam": {
+            "episodes": 32,
+            "successes": 0,
+            "mean_steps": 2.0,
+            "reasons": {
+              "repeated_mismatch": 32
+            }
+          }
+        }
+      },
+      "reevaluated": {
+        "dock": {
+          "test_transitions": 232,
+          "test_episodes": 32,
+          "state_mae": 0.005613572429865599,
+          "hold_mae": 0.04143470525741577,
+          "linear_mae": 0.004248732700943947,
+          "changed_commands": 202,
+          "recorded_subset_mae": 0.00535334600135684,
+          "swapped_vs_recorded_mae": 0.036126960068941116,
+          "policy_mae": 0.08180604875087738,
+          "mean_command_mae": 0.8049290180206299
+        },
+        "robot": {
+          "test_transitions": 395,
+          "test_episodes": 5,
+          "state_mae": 0.004465892445296049,
+          "hold_mae": 0.0051684994250535965,
+          "linear_mae": 0.005515580996870995,
+          "changed_commands": 395,
+          "recorded_subset_mae": 0.004465892445296049,
+          "swapped_vs_recorded_mae": 0.005950449034571648,
+          "policy_mae": 0.03806665167212486,
+          "mean_command_mae": 0.17456282675266266
+        }
+      }
+    },
+    "expanded": {
+      "sha256": "71dabe08f2591019efc9ccf4995c81269ee653b768d866756222a12aa5591baa",
+      "training": {
+        "domains": [
+          "pen"
+        ],
+        "mode": "branch",
+        "seed": 996,
+        "steps": 400,
+        "batch_per_domain": 64,
+        "train_counts": {
+          "pen": 7223
+        },
+        "frozen_domains": [
+          "dock",
+          "robot"
+        ],
+        "train_seconds": 6.741230999999971,
+        "device": "cuda",
+        "losses": [
+          [
+            1,
+            1.1145609617233276
+          ],
+          [
+            100,
+            0.20683136582374573
+          ],
+          [
+            200,
+            0.15170197188854218
+          ],
+          [
+            300,
+            0.21887406706809998
+          ],
+          [
+            400,
+            0.1258106529712677
+          ]
+        ],
+        "parameters": 98511,
+        "updated_parameters": 1361,
+        "frozen_tensors_verified": true,
+        "test": {
+          "pen": {
+            "test_transitions": 3169,
+            "test_episodes": 3169,
+            "state_mae": 0.20521314442157745,
+            "hold_mae": 0.49209529161453247,
+            "linear_mae": 0.1776045858860016,
+            "changed_commands": 1550,
+            "recorded_subset_mae": 0.20590049028396606,
+            "swapped_vs_recorded_mae": 0.25530433654785156,
+            "policy_mae": 0.11569646000862122,
+            "mean_command_mae": 0.48871809244155884
+          }
+        },
+        "closed_loop": {
+          "nominal": {
+            "episodes": 32,
+            "successes": 32,
+            "mean_steps": 7.0625,
+            "reasons": {
+              "docked": 32
+            }
+          },
+          "gust": {
+            "episodes": 32,
+            "successes": 32,
+            "mean_steps": 7.53125,
+            "reasons": {
+              "docked": 32
+            }
+          },
+          "jam": {
+            "episodes": 32,
+            "successes": 0,
+            "mean_steps": 2.0,
+            "reasons": {
+              "repeated_mismatch": 32
+            }
+          }
+        }
+      },
+      "reevaluated": {
+        "dock": {
+          "test_transitions": 232,
+          "test_episodes": 32,
+          "state_mae": 0.005613572429865599,
+          "hold_mae": 0.04143470525741577,
+          "linear_mae": 0.004248732700943947,
+          "changed_commands": 202,
+          "recorded_subset_mae": 0.00535334600135684,
+          "swapped_vs_recorded_mae": 0.036126960068941116,
+          "policy_mae": 0.08180604875087738,
+          "mean_command_mae": 0.8049290180206299
+        },
+        "robot": {
+          "test_transitions": 395,
+          "test_episodes": 5,
+          "state_mae": 0.004465892445296049,
+          "hold_mae": 0.0051684994250535965,
+          "linear_mae": 0.005515580996870995,
+          "changed_commands": 395,
+          "recorded_subset_mae": 0.004465892445296049,
+          "swapped_vs_recorded_mae": 0.005950449034571648,
+          "policy_mae": 0.03806665167212486,
+          "mean_command_mae": 0.17456282675266266
+        },
+        "pen": {
+          "test_transitions": 3169,
+          "test_episodes": 3169,
+          "state_mae": 0.20521314442157745,
+          "hold_mae": 0.49209529161453247,
+          "linear_mae": 0.1776045858860016,
+          "changed_commands": 1550,
+          "recorded_subset_mae": 0.20590049028396606,
+          "swapped_vs_recorded_mae": 0.25530433654785156,
+          "policy_mae": 0.11569646000862122,
+          "mean_command_mae": 0.48871809244155884
+        }
+      }
+    },
+    "shared997": {
+      "sha256": "c775f5d180c80e4b551e20c5f53a930105e731475df7e24e4b59692112574964",
+      "training": {
+        "domains": [
+          "dock",
+          "robot"
+        ],
+        "mode": "joint",
+        "seed": 997,
+        "steps": 600,
+        "batch_per_domain": 64,
+        "train_counts": {
+          "dock": 1425,
+          "robot": 3160
+        },
+        "frozen_domains": [],
+        "train_seconds": 16.707533499997226,
+        "device": "cuda",
+        "losses": [
+          [
+            1,
+            1.0410506129264832
+          ],
+          [
+            100,
+            0.20289278402924538
+          ],
+          [
+            200,
+            0.17512553930282593
+          ],
+          [
+            300,
+            0.1154693104326725
+          ],
+          [
+            400,
+            0.14891760982573032
+          ],
+          [
+            500,
+            0.18597515299916267
+          ],
+          [
+            600,
+            0.11482169851660728
+          ]
+        ],
+        "parameters": 97150,
+        "updated_parameters": 96958,
+        "frozen_tensors_verified": null,
+        "test": {
+          "dock": {
+            "test_transitions": 232,
+            "test_episodes": 32,
+            "state_mae": 0.005570260342210531,
+            "hold_mae": 0.04143470525741577,
+            "linear_mae": 0.004248732700943947,
+            "changed_commands": 202,
+            "recorded_subset_mae": 0.005284865386784077,
+            "swapped_vs_recorded_mae": 0.036230262368917465,
+            "policy_mae": 0.08494581282138824,
+            "mean_command_mae": 0.8049290180206299
+          },
+          "robot": {
+            "test_transitions": 395,
+            "test_episodes": 5,
+            "state_mae": 0.0044924174435436726,
+            "hold_mae": 0.0051684994250535965,
+            "linear_mae": 0.005515580996870995,
+            "changed_commands": 395,
+            "recorded_subset_mae": 0.0044924174435436726,
+            "swapped_vs_recorded_mae": 0.006305485498160124,
+            "policy_mae": 0.03934036195278168,
+            "mean_command_mae": 0.17456282675266266
+          }
+        },
+        "closed_loop": {
+          "nominal": {
+            "episodes": 32,
+            "successes": 32,
+            "mean_steps": 7.15625,
+            "reasons": {
+              "docked": 32
+            }
+          },
+          "gust": {
+            "episodes": 32,
+            "successes": 32,
+            "mean_steps": 7.5,
+            "reasons": {
+              "docked": 32
+            }
+          },
+          "jam": {
+            "episodes": 32,
+            "successes": 0,
+            "mean_steps": 2.0,
+            "reasons": {
+              "repeated_mismatch": 32
+            }
+          }
+        }
+      },
+      "reevaluated": {
+        "dock": {
+          "test_transitions": 232,
+          "test_episodes": 32,
+          "state_mae": 0.005570260342210531,
+          "hold_mae": 0.04143470525741577,
+          "linear_mae": 0.004248732700943947,
+          "changed_commands": 202,
+          "recorded_subset_mae": 0.005284865386784077,
+          "swapped_vs_recorded_mae": 0.036230262368917465,
+          "policy_mae": 0.08494581282138824,
+          "mean_command_mae": 0.8049290180206299
+        },
+        "robot": {
+          "test_transitions": 395,
+          "test_episodes": 5,
+          "state_mae": 0.0044924174435436726,
+          "hold_mae": 0.0051684994250535965,
+          "linear_mae": 0.005515580996870995,
+          "changed_commands": 395,
+          "recorded_subset_mae": 0.0044924174435436726,
+          "swapped_vs_recorded_mae": 0.006305485498160124,
+          "policy_mae": 0.03934036195278168,
+          "mean_command_mae": 0.17456282675266266
+        }
+      }
+    },
+    "dock": {
+      "sha256": "14bfe7c7f376b574394cf67f3dff73f68500ff23760d571b96c5a135e8d87d8d",
+      "training": {
+        "domains": [
+          "dock"
+        ],
+        "mode": "joint",
+        "seed": 996,
+        "steps": 600,
+        "batch_per_domain": 64,
+        "train_counts": {
+          "dock": 1425
+        },
+        "frozen_domains": [],
+        "train_seconds": 10.680285899998125,
+        "device": "cuda",
+        "losses": [
+          [
+            1,
+            1.0939466953277588
+          ],
+          [
+            100,
+            0.052970949560403824
+          ],
+          [
+            200,
+            0.053971901535987854
+          ],
+          [
+            300,
+            0.035510629415512085
+          ],
+          [
+            400,
+            0.03866458684206009
+          ],
+          [
+            500,
+            0.056204818189144135
+          ],
+          [
+            600,
+            0.042169395834207535
+          ]
+        ],
+        "parameters": 79736,
+        "updated_parameters": 79544,
+        "frozen_tensors_verified": null,
+        "test": {
+          "dock": {
+            "test_transitions": 232,
+            "test_episodes": 32,
+            "state_mae": 0.005509896669536829,
+            "hold_mae": 0.04143470525741577,
+            "linear_mae": 0.004248732700943947,
+            "changed_commands": 202,
+            "recorded_subset_mae": 0.0052888644859194756,
+            "swapped_vs_recorded_mae": 0.03553706035017967,
+            "policy_mae": 0.0800744891166687,
+            "mean_command_mae": 0.8049290180206299
+          }
+        },
+        "closed_loop": {
+          "nominal": {
+            "episodes": 32,
+            "successes": 32,
+            "mean_steps": 7.09375,
+            "reasons": {
+              "docked": 32
+            }
+          },
+          "gust": {
+            "episodes": 32,
+            "successes": 32,
+            "mean_steps": 7.53125,
+            "reasons": {
+              "docked": 32
+            }
+          },
+          "jam": {
+            "episodes": 32,
+            "successes": 0,
+            "mean_steps": 2.0,
+            "reasons": {
+              "repeated_mismatch": 32
+            }
+          }
+        }
+      },
+      "reevaluated": {
+        "dock": {
+          "test_transitions": 232,
+          "test_episodes": 32,
+          "state_mae": 0.005509896669536829,
+          "hold_mae": 0.04143470525741577,
+          "linear_mae": 0.004248732700943947,
+          "changed_commands": 202,
+          "recorded_subset_mae": 0.0052888644859194756,
+          "swapped_vs_recorded_mae": 0.03553706035017967,
+          "policy_mae": 0.0800744891166687,
+          "mean_command_mae": 0.8049290180206299
+        }
+      }
+    },
+    "robot": {
+      "sha256": "d2d1d71e3bc22ee8d2cdea7716e2f8e23960e443fc17478c275fd00240d87ee1",
+      "training": {
+        "domains": [
+          "robot"
+        ],
+        "mode": "joint",
+        "seed": 996,
+        "steps": 600,
+        "batch_per_domain": 64,
+        "train_counts": {
+          "robot": 3160
+        },
+        "frozen_domains": [],
+        "train_seconds": 9.043007399999624,
+        "device": "cuda",
+        "losses": [
+          [
+            1,
+            0.9401395320892334
+          ],
+          [
+            100,
+            0.2847653031349182
+          ],
+          [
+            200,
+            0.28565549850463867
+          ],
+          [
+            300,
+            0.27526748180389404
+          ],
+          [
+            400,
+            0.2749207615852356
+          ],
+          [
+            500,
+            0.3780699074268341
+          ],
+          [
+            600,
+            0.2690759003162384
+          ]
+        ],
+        "parameters": 95942,
+        "updated_parameters": 95750,
+        "frozen_tensors_verified": null,
+        "test": {
+          "robot": {
+            "test_transitions": 395,
+            "test_episodes": 5,
+            "state_mae": 0.0042350636795163155,
+            "hold_mae": 0.0051684994250535965,
+            "linear_mae": 0.005515580996870995,
+            "changed_commands": 395,
+            "recorded_subset_mae": 0.0042350636795163155,
+            "swapped_vs_recorded_mae": 0.006201159209012985,
+            "policy_mae": 0.03959880769252777,
+            "mean_command_mae": 0.17456282675266266
+          }
+        }
+      },
+      "reevaluated": {
+        "robot": {
+          "test_transitions": 395,
+          "test_episodes": 5,
+          "state_mae": 0.0042350636795163155,
+          "hold_mae": 0.0051684994250535965,
+          "linear_mae": 0.005515580996870995,
+          "changed_commands": 395,
+          "recorded_subset_mae": 0.0042350636795163155,
+          "swapped_vs_recorded_mae": 0.006201159209012985,
+          "policy_mae": 0.03959880769252777,
+          "mean_command_mae": 0.17456282675266266
+        }
+      }
+    }
+  },
+  "frozen_tensors": 46,
+  "evaluation_seeds": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10011,
+    10012,
+    10013,
+    10014,
+    10015,
+    10016,
+    10017,
+    10018,
+    10019,
+    10020,
+    10021,
+    10022,
+    10023,
+    10024,
+    10025,
+    10026,
+    10027,
+    10028,
+    10029,
+    10030,
+    10031
+  ],
+  "simulation_only": true,
+  "closed_loop": {
+    "nominal": {
+      "shared": {
+        "successes": 32,
+        "mean_steps": 7.0625,
+        "stops": {
+          "docked": 32
+        }
+      },
+      "search": {
+        "successes": 32,
+        "mean_steps": 7.125,
+        "stops": {
+          "docked": 32
+        }
+      },
+      "model": {
+        "successes": 32,
+        "mean_steps": 7.15625,
+        "stops": {
+          "docked": 32
+        }
+      },
+      "pd": {
+        "successes": 32,
+        "mean_steps": 11.71875,
+        "stops": {
+          "docked": 32
+        }
+      },
+      "open": {
+        "successes": 32,
+        "mean_steps": 7.15625,
+        "stops": {
+          "docked": 32
+        }
+      }
+    },
+    "gust": {
+      "shared": {
+        "successes": 32,
+        "mean_steps": 7.53125,
+        "stops": {
+          "docked": 32
+        }
+      },
+      "search": {
+        "successes": 32,
+        "mean_steps": 7.53125,
+        "stops": {
+          "docked": 32
+        }
+      },
+      "model": {
+        "successes": 32,
+        "mean_steps": 7.65625,
+        "stops": {
+          "docked": 32
+        }
+      },
+      "pd": {
+        "successes": 32,
+        "mean_steps": 12.0625,
+        "stops": {
+          "docked": 32
+        }
+      },
+      "open": {
+        "successes": 0,
+        "mean_steps": 23.6875,
+        "stops": {
+          "budget": 31,
+          "predicted_limit": 1
+        }
+      }
+    },
+    "jam": {
+      "shared": {
+        "successes": 0,
+        "mean_steps": 2.0,
+        "stops": {
+          "repeated_mismatch": 32
+        }
+      },
+      "search": {
+        "successes": 0,
+        "mean_steps": 2.0,
+        "stops": {
+          "repeated_mismatch": 32
+        }
+      },
+      "model": {
+        "successes": 0,
+        "mean_steps": 2.0,
+        "stops": {
+          "repeated_mismatch": 32
+        }
+      },
+      "pd": {
+        "successes": 0,
+        "mean_steps": 2.0,
+        "stops": {
+          "repeated_mismatch": 32
+        }
+      },
+      "open": {
+        "successes": 0,
+        "mean_steps": 2.0,
+        "stops": {
+          "repeated_mismatch": 32
+        }
+      }
+    }
+  }
+}
