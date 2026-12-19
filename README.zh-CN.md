@@ -1,5 +1,9 @@
 # BlitzModel
 
+[中文对话、反馈纠错与视觉记忆](DIALOGUE.zh-CN.md) · [模拟杯的配对干预与决策成本](INTERVENTIONS.zh-CN.md)
+
+已有本地权重时，运行 `python -m blitzmodel.dialogue --session runs/local-chat/last-request.json --memory runs/local-chat/feedback.sqlite`，输入「玻璃杯 5档 瓷砖」或「看第45段第19帧」。规划支持离线复算，中文写作可选接入独立的本地语言模型。
+
 [从目标画面到八步动作](PLANNING.zh-CN.md)包含离线规划、重规划、拒答和可撤回的反馈训练。
 
 [2026 年全项目对标](FRONTIER.zh-CN.md) · [实拍机器人视频的训练、重放与性能](VIDEO.zh-CN.md)

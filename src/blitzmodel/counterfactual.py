@@ -22,6 +22,11 @@ from .video import dataset
 @torch.no_grad()
 def evaluate(model, data, first=45, count=5, stride=8):
     device = data["rgb"].device
+    if (any(type(v) is not int for v in (first, count, stride)) or
+            first < 0 or count < 2 or first + count > data["rgb"].size(0) or stride < 1):
+        raise ValueError("choose at least two valid episodes and a positive stride")
+    if data["rgb"].size(1) <= model.history + model.horizon:
+        raise ValueError("episode too short for a complete prediction window")
     starts = torch.arange(model.history, data["rgb"].size(1) - model.horizon, stride,
                           device=device)
     episodes = torch.arange(first, first + count, device=device)
@@ -34,12 +39,17 @@ def evaluate(model, data, first=45, count=5, stride=8):
     truth_error = (1 - F.cosine_similarity(truth_path, target_path, dim=-1)).mean()
     # A deterministic intervention swaps each chunk with the next recording at
     # the same time. Only the model's response is measured for this branch.
-    swapped = truth.roll(1, 0)
+    # Rows are episode-major. A one-row shift would mostly change time
+    # within the same recording, confounding the intervention with motion.
+    swapped = truth.unflatten(0, (count, len(starts))).roll(-1, 0).flatten(0, 1)
     swapped_path = model.predict(state, swapped)
     sensitivity = (1 - F.cosine_similarity(truth_path[:, -1], swapped_path[:, -1], dim=-1)).mean()
     action_distance = (truth - swapped).abs().mean()
     horizon_error = 1 - F.cosine_similarity(truth_path, target_path, dim=-1)
     return {
+        "first_episode": first,
+        "stride": stride,
+        "swap": "next episode (cyclic), same start, absolute controls",
         "windows": len(truth),
         "episodes": count,
         "horizon": model.horizon,
@@ -66,7 +76,8 @@ def main(argv=None):
     data = dataset(args.data, device)
     if data["revision"] != meta["revision"] or data["fps"] != meta["fps"]:
         parser.error("dataset mismatch")
-    result = dict(format="counterfactual-v1", checkpoint=str(args.checkpoint), **evaluate(model, data))
+    result = dict(format="counterfactual-v2", checkpoint=str(args.checkpoint),
+                  jepa_weight=meta.get("jepa_weight"), **evaluate(model, data))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf8")
     print(json.dumps(result))

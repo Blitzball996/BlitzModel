@@ -29,10 +29,14 @@ def _vector(value, n):
 class Workbench:
     """Only local model operations are callable. Language model text cannot authorize side effects."""
 
-    def __init__(self, folder, device, camera=Path("data/cups/rgb5.pt")):
+    def __init__(self, folder, device, camera=Path("data/cups/rgb5.pt"), *, recall=False,
+                 memory=None, observation=None):
         self.root = Path(folder)
         self.camera = camera
         self.device = device
+        self.recall = recall
+        self.memory = memory
+        self.observation = observation
         self.timeline = Timeline()
         self.lock = threading.Lock()
         self.models = {}
@@ -94,27 +98,40 @@ class Workbench:
         return dict(image=prefix + ".png", video=prefix + ".gif", size=32, predicted_frames=len(frames))
 
     @torch.inference_mode()
-    def visual_plan(self, episode, start):
-        from .planner import VisualPlanner, decision, load_world, recorded_goal
+    def visual_plan(self, episode=None, start=None):
+        from .planner import VisualPlanner, decision, load_world, read_request, recorded_goal
         from .video import dataset
+        external = episode is None and start is None
+        if external and self.observation is None:
+            raise ValueError("请先用 --observation 指定自己的观测文件。")
         if "visual_plan" not in self.models:
             model, meta = load_world(self.root / "world996" / "best.pt", self.device)
             data = dataset(self.camera, self.device)
-            planner = VisualPlanner(model, meta, data)
+            if self.recall:
+                from .recall import RecallPlanner
+                planner = RecallPlanner(model, meta, data)
+            else:
+                planner = VisualPlanner(model, meta, data)
             planner.calibrate(data)
             self.models["visual_plan"] = (planner, data)
         planner, data = self.models["visual_plan"]
-        inputs = recorded_goal(data, planner.model, episode, start)
-        return decision(planner.rank(*inputs), planner.limit)
+        inputs = (read_request(self.observation, planner.model) if external
+                  else recorded_goal(data, planner.model, episode, start))
+        result = planner.rank(*inputs)
+        return planner.describe(result) if self.recall else decision(result, planner.limit)
 
-    def plan(self, material, height, surface):
+    @staticmethod
+    def cup_state(material, height, surface):
         if (type(material) is not int or material not in range(4)
                 or type(surface) is not int or surface not in range(3)
                 or type(height) is not int or height not in range(1, 6)):
             raise ValueError("invalid simulation levels")
-        observation = ([int(i == material) for i in range(4)] + [height / 5]
-                       + [int(i == surface) for i in range(3)] + [0., 0.])
-        return select(self.root / "final-cup996", observation)
+        return ([int(i == material) for i in range(4)] + [height / 5]
+                + [int(i == surface) for i in range(3)] + [0., 0.])
+
+    def plan(self, material, height, surface):
+        observation = self.cup_state(material, height, surface)
+        return select(self.root / "final-cup996", observation, memory=self.memory, object_id="dialogue-cup")
 
 
 def main():
@@ -122,6 +139,7 @@ def main():
     p.add_argument("--folder", type=Path, default=Path("runs"))
     p.add_argument("--camera", type=Path, default=Path("data/cups/rgb5.pt"))
     p.add_argument("--device", default="auto")
+    p.add_argument("--recall", action="store_true", help="use training-only episodic visual proposals")
     p.add_argument("--explain-model", help="optional local server model name")
     p.add_argument("--port", type=int, default=11434)
     p.add_argument("--request", required=True, type=Path, help="JSON array of calls")
@@ -129,7 +147,7 @@ def main():
     calls = json.loads(args.request.read_text(encoding="utf-8-sig"))
     if not isinstance(calls, list) or not 1 <= len(calls) <= 32:
         p.error("provide 1 to 32 calls")
-    tools = Workbench(args.folder, device_for(args.device), args.camera)
+    tools = Workbench(args.folder, device_for(args.device), args.camera, recall=args.recall)
     try:
         futures = [tools.submit(c["tool"], c["arguments"]) for c in calls]
         result = [f.result() for f in futures]

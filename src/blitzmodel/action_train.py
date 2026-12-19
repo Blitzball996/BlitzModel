@@ -48,11 +48,16 @@ def combine(costs, forward, weight):
     return standardized(costs.mean(0)) + weight * standardized(forward)
 
 
-def accepted(costs, scores, threshold):
+def gates(costs, scores, threshold):
     ordered = scores.sort(1).values
     margin = ordered[:, 1] - ordered[:, 0]
     votes = costs.argmin(-1) == scores.argmin(-1)[None]
-    return (margin > threshold) & (votes.float().mean(0) >= 2/3), margin
+    return margin > threshold, votes.float().mean(0) >= 2/3, margin
+
+
+def accepted(costs, scores, threshold):
+    margin_ok, agreement_ok, margin = gates(costs, scores, threshold)
+    return margin_ok & agreement_ok, margin
 
 
 @torch.no_grad()
@@ -63,7 +68,10 @@ def assess(net, batch, weight, threshold=.2):
     goal = target[:, -1]
     costs, forward = net.score(state, goal, options)
     scores = combine(costs, forward, weight)
-    swapped, swapped_f = net.score(state, goal.roll(1, 0), options)
+    # evaluation_batch groups five recordings per start. Wrap within the
+    # time group so the first goal never comes from a different time.
+    wrong_goal = goal.unflatten(0, (-1, 5)).roll(1, 1).flatten(0, 1)
+    swapped, swapped_f = net.score(state, wrong_goal, options)
     confidence, _ = accepted(costs, scores, threshold)
     correct = scores.argmin(1) == labels
     policy = net.propose(state)

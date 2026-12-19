@@ -114,10 +114,12 @@ class ActionWorld(nn.Module):
 
     def score(self, state, goal_frame, options):
         """No identity or candidate position features. Lower scores are preferred."""
+        return self.score_features(state, self.visual(goal_frame[:, None])[:, 0], options)
+
+    def score_features(self, state, goal, options):
         b, k, t, d = options.shape
         if (b, t, d) != (len(state.code), self.horizon, self.controls) or k < 2:
             raise ValueError("need at least two compatible candidate sequences")
-        goal = self.visual(goal_frame[:, None])[:, 0]
         inverse = self.goal_actions(state, goal)
         delta = (options - state.previous[:, None, None]) / self.scale
         costs = (delta.unsqueeze(0) - inverse[:, :, None]).abs().mean((-1, -2))

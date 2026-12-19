@@ -8,10 +8,12 @@ from dataclasses import dataclass, field
 import asyncio
 import httpx
 import json
+import math
 from pathlib import Path
 import ssl
 import subprocess
 import threading
+import time
 
 
 @dataclass
@@ -51,30 +53,70 @@ class Lanes:
             worker.shutdown(wait=True, cancel_futures=True)
 
 
-def local_chat(prompt, model, turn, port=11434):
-    """Stream a loopback OpenAI-compatible server. Model output is never executed."""
-    if not prompt.strip() or not model.strip() or not 1 <= port <= 65535:
+def local_chat(prompt, model, turn, port=11434, *, timeout=30., max_tokens=512):
+    """Stream text from loopback. The deadline covers the entire turn, including heartbeats."""
+    if (not isinstance(prompt, str) or not prompt.strip() or not isinstance(model, str)
+            or not model.strip() or type(port) is not int or not 1 <= port <= 65535):
         raise ValueError("local model, prompt and valid port required")
+    if type(timeout) not in (int, float) or not math.isfinite(timeout) or timeout <= 0:
+        raise ValueError("timeout must be a finite positive number")
+    if type(max_tokens) is not int or max_tokens <= 0:
+        raise ValueError("max_tokens must be a positive integer")
+    deadline = time.monotonic() + timeout
+
+    def remaining():
+        seconds = deadline - time.monotonic()
+        if seconds <= 0:
+            raise TimeoutError("local chat exceeded the turn deadline")
+        return seconds
+
     async def receive(write):
         # Only HTTP loopback is allowed. Avoid loading a CA bundle on every turn.
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
-        async with httpx.AsyncClient(timeout=30, trust_env=False, verify=context,
+        async with httpx.AsyncClient(timeout=None, trust_env=False, verify=context,
                                      follow_redirects=False) as client:
-            body = dict(model=model, stream=True, max_tokens=512,
+            body = dict(model=model, stream=True, max_tokens=max_tokens, temperature=0,
                         messages=[dict(role="user", content=prompt)])
             url = f"http://127.0.0.1:{port}/v1/chat/completions"
             async with client.stream("POST", url, json=body) as response:
                 response.raise_for_status()
+                has_text = False
                 async for line in response.aiter_lines():
+                    if turn.cancelled.is_set():
+                        return
+                    remaining()
                     if not line.startswith("data:"):
                         continue
                     item = line[5:].strip()
                     if item == "[DONE]":
                         break
-                    choices = json.loads(item).get("choices", [])
-                    content = choices[0].get("delta", {}).get("content") if choices else None
+                    event = json.loads(item)
+                    if not isinstance(event, dict) or "error" in event:
+                        raise ValueError("invalid local chat event or server error")
+                    choices = event.get("choices", [])
+                    if not isinstance(choices, list) or (choices and not isinstance(choices[0], dict)):
+                        raise ValueError("invalid local chat choices")
+                    if not choices:
+                        continue
+                    choice = choices[0]
+                    delta = choice.get("delta", {})
+                    if not isinstance(delta, dict):
+                        raise ValueError("invalid local chat delta")
+                    content = delta.get("content")
+                    if content is not None and not isinstance(content, str):
+                        raise ValueError("invalid local chat text")
                     if content:
+                        has_text |= bool(content.strip())
                         write(content)
+                    reason = choice.get("finish_reason")
+                    if reason in ("stop", "length"):
+                        break
+                    if reason is not None:
+                        raise ValueError("unsupported local chat finish reason")
+                else:
+                    raise ValueError("local chat stream ended without a completion marker")
+                if not has_text:
+                    raise ValueError("local chat returned no text")
 
     async def stream():
         queue = asyncio.Queue()
@@ -82,10 +124,13 @@ def local_chat(prompt, model, turn, port=11434):
         reader.add_done_callback(lambda _: queue.put_nowait(None))
         try:
             while not turn.cancelled.is_set():
+                interval = min(.02, remaining())
                 try:
-                    value = await asyncio.wait_for(queue.get(), timeout=.02)
+                    value = await asyncio.wait_for(queue.get(), timeout=interval)
                 except TimeoutError:
                     continue
+                if turn.cancelled.is_set():
+                    return
                 if value is None:
                     await reader
                     break

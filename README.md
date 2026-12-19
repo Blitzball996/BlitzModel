@@ -1,5 +1,9 @@
 # BlitzModel
 
+[Local Chinese dialogue and episodic planning](DIALOGUE.zh-CN.md) · [Paired simulator interventions](INTERVENTIONS.zh-CN.md)
+
+With trained assets available, run `python -m blitzmodel.dialogue --session runs/local-chat/last-request.json --memory runs/local-chat/feedback.sqlite`. Planning and reversible feedback run on CPU. Free-form writing uses an optional separate local language model.
+
 [Visual planning and feedback](PLANNING.zh-CN.md) covers shared visual representations, action retrieval, held-out replay and reversible policy updates.
 
 [2026 public reference models](FRONTIER.zh-CN.md) · [Real robot RGB training and replay](VIDEO.zh-CN.md)

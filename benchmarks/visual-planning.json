@@ -32,7 +32,7 @@
         "history_accuracy": 0.4777777777777778,
         "inverse_accuracy": 0.6444444444444445,
         "combined_accuracy": 0.6555555555555556,
-        "swapped_goal_accuracy": 0.32222222222222224,
+        "swapped_goal_accuracy": 0.3333333333333333,
         "accepted": 63,
         "accepted_accuracy": 0.7777778506278992,
         "per_episode": [
@@ -59,7 +59,7 @@
         "history_accuracy": 0.5888888888888889,
         "inverse_accuracy": 0.8222222222222222,
         "combined_accuracy": 0.8222222222222222,
-        "swapped_goal_accuracy": 0.43333333333333335,
+        "swapped_goal_accuracy": 0.36666666666666664,
         "accepted": 66,
         "accepted_accuracy": 0.9090909361839294,
         "per_episode": [
@@ -103,7 +103,7 @@
         "history_accuracy": 0.4666666666666667,
         "inverse_accuracy": 0.6666666666666666,
         "combined_accuracy": 0.6666666666666666,
-        "swapped_goal_accuracy": 0.37777777777777777,
+        "swapped_goal_accuracy": 0.36666666666666664,
         "accepted": 65,
         "accepted_accuracy": 0.7384615540504456,
         "per_episode": [
@@ -129,7 +129,7 @@
         "history_accuracy": 0.5666666666666667,
         "inverse_accuracy": 0.8444444444444444,
         "combined_accuracy": 0.8444444444444444,
-        "swapped_goal_accuracy": 0.43333333333333335,
+        "swapped_goal_accuracy": 0.37777777777777777,
         "accepted": 65,
         "accepted_accuracy": 0.9384615421295166,
         "per_episode": [
@@ -172,7 +172,7 @@
         "history_accuracy": 0.5333333333333333,
         "inverse_accuracy": 0.6666666666666666,
         "combined_accuracy": 0.7,
-        "swapped_goal_accuracy": 0.35555555555555557,
+        "swapped_goal_accuracy": 0.36666666666666664,
         "accepted": 62,
         "accepted_accuracy": 0.7419354915618896,
         "per_episode": [
@@ -199,7 +199,7 @@
         "history_accuracy": 0.5888888888888889,
         "inverse_accuracy": 0.7777777777777778,
         "combined_accuracy": 0.8,
-        "swapped_goal_accuracy": 0.43333333333333335,
+        "swapped_goal_accuracy": 0.37777777777777777,
         "accepted": 66,
         "accepted_accuracy": 0.9090909361839294,
         "per_episode": [
@@ -243,7 +243,7 @@
         "history_accuracy": 0.5666666666666667,
         "inverse_accuracy": 0.6444444444444445,
         "combined_accuracy": 0.6444444444444445,
-        "swapped_goal_accuracy": 0.4,
+        "swapped_goal_accuracy": 0.37777777777777777,
         "accepted": 69,
         "accepted_accuracy": 0.695652186870575,
         "per_episode": [
@@ -269,7 +269,7 @@
         "history_accuracy": 0.6,
         "inverse_accuracy": 0.7555555555555555,
         "combined_accuracy": 0.7555555555555555,
-        "swapped_goal_accuracy": 0.4444444444444444,
+        "swapped_goal_accuracy": 0.4,
         "accepted": 61,
         "accepted_accuracy": 0.8852458596229553,
         "per_episode": [
@@ -605,5 +605,6 @@
         }
       ]
     }
-  }
+  },
+  "swapped_goal_protocol": "Corrected on CPU using saved checkpoints, validation 40-44 and test 45-49, stride 4. Cyclic previous episode within each start, no retraining. All other metrics retain their original training-run values."
 }

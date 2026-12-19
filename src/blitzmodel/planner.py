@@ -9,7 +9,7 @@ import time
 from PIL import Image
 import torch
 
-from .action_train import accepted, combine, evaluation_batch, load_world
+from .action_train import combine, evaluation_batch, gates, load_world
 from .stream import StreamModel
 from .train import device_for
 from .video import dataset
@@ -49,6 +49,10 @@ class VisualPlanner:
         delta = torch.cat((learned[:, None], hold[:, None], self.values[nearest]), 1)
         return (delta + state.previous[:, None, None]).clamp(net.low, net.high)
 
+    def refine(self, state, goal_code, candidates):
+        """Optional proposal substitution before the usual ranking and abstention gates."""
+        return candidates, {}
+
     @torch.inference_mode()
     def rank(self, frames, past, goal, count=8):
         model = self.model
@@ -58,11 +62,14 @@ class VisualPlanner:
             raise ValueError("invalid observations or commands")
         state = model.observe(frames, past)
         candidates = self.proposals(state, past, count)
-        costs, forward = model.score(state, goal, candidates)
+        goal_code = model.visual(goal[:, None])[:, 0]
+        candidates, details = self.refine(state, goal_code, candidates)
+        costs, forward = model.score_features(state, goal_code, candidates)
         scores = combine(costs, forward, self.meta["ranking_weight"])
         if not torch.isfinite(scores).all():
             raise FloatingPointError("invalid trajectory scores")
-        use, margin = accepted(costs, scores, self.meta["margin"])
+        margin_ok, agreement_ok, margin = gates(costs, scores, self.meta["margin"])
+        use = margin_ok & agreement_ok
         best = scores.argmin(-1)
         rows = torch.arange(len(best), device=self.device)
         selected = candidates[rows, best]
@@ -71,7 +78,9 @@ class VisualPlanner:
         if self.limit is not None:
             use = use & (residual <= self.limit)
         return dict(candidates=candidates, selected=selected, index=best, margin=margin, use=use,
-                    scores=scores, spread=costs.std(0, unbiased=False), residual=residual, original=original)
+                    margin_ok=margin_ok, agreement_ok=agreement_ok,
+                    scores=scores, spread=costs.std(0, unbiased=False), residual=residual, original=original,
+                    **details)
 
 
 def load_rgb(path, device, meta):
@@ -179,8 +188,14 @@ def decision(result, limit):
 
 def read_request(path, model):
     spec = json.loads(path.read_text(encoding="utf-8-sig"))
-    if len(spec["frames"]) != model.history:
-        raise ValueError("provide three chronological frame paths")
+    if (not isinstance(spec, dict) or not isinstance(spec.get("frames"), list)
+            or len(spec["frames"]) != model.history or
+            not all(isinstance(x, str) and x.strip() for x in [*spec["frames"], spec.get("goal")])):
+        raise ValueError("provide chronological frame paths and a goal path")
+    if (not isinstance(spec.get("past"), list) or len(spec["past"]) != model.history or
+            any(not isinstance(row, list) or len(row) != model.controls or
+                any(type(x) not in (int, float) for x in row) for row in spec["past"])):
+        raise ValueError("expected one complete numeric control vector per observed frame")
     def read(name):
         # Preserve the 4:3 aspect ratio used by the ALOHA video converter.
         import numpy as np
